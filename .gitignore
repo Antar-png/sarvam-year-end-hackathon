@@ -1,0 +1,15 @@
+# Secrets: never upload these
+.env
+.env.*
+!.env.example
+
+# Python environment and caches (rebuilt from requirements.txt)
+.venv/
+__pycache__/
+*.pyc
+
+# Audio made by the test scripts
+output/
+
+# macOS clutter
+.DS_Store

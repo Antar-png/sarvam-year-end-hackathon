@@ -1,0 +1,50 @@
+# Build notes
+
+What exists in this project, how it was made and how to fix it. Update this
+file whenever something is added or changed.
+
+## What each file does
+
+| File | Purpose |
+| --- | --- |
+| `setup.sh` | Builds or repairs the Python environment. Never changes an existing `.env` |
+| `requirements.txt` | Exact package versions, so an update can't break the project unexpectedly |
+| `.env` | Your private Sarvam key. Stays on your computer |
+| `.env.example` | Blank template for `.env`, safe to share |
+| `.gitignore` | Tells Git to skip `.env`, `.venv` and `output` |
+| `checks/common.py` | Loads the key and shows errors without printing the key |
+| `checks/check_chat.py` | Asks `sarvam-105b` one question |
+| `checks/check_speech.py` | Says a Marathi sentence with `bulbul:v4-flash`, saves `output/marathi.wav` |
+| `checks/check_transcribe.py` | Turns that audio back into text with `saaras:v4` |
+| `HACKATHON.md` | Rules, points, prices and daily checklist |
+| `README.md` | Setup steps for other people |
+
+`.venv` (Python packages) and `output` (test audio) can be rebuilt, so they are
+not uploaded to GitHub.
+
+## Choices made
+
+- **Python 3.13** when available, otherwise the computer's `python3`.
+- **Model names are always written in the code**, because Sarvam's defaults can change.
+- **Marathi voice:** `ishita_mr_conversational`, from the voice list in the `sarvamai` package.
+- **Chat uses `completions_v2`**, which Sarvam's docs recommend for new projects.
+
+## If something breaks
+
+| Problem | Fix |
+| --- | --- |
+| Packages missing, or the folder was moved or renamed | Run `./setup.sh` |
+| HTTP 403, `invalid_api_key_error` | The key in `.env` is wrong. The line must be `SARVAM_API_KEY=` followed by only the key. If it still fails, copy the key again from https://indus.sarvam.ai/key-management |
+| HTTP 402 | Credits have run out |
+| HTTP 429 | Too many requests. Wait a minute and try again |
+| Key was shared or uploaded by mistake | Delete it on the Sarvam key page at once and make a new one |
+
+## Updating packages
+
+Only do this for a reason, and not just before submitting. Change the version in
+`requirements.txt`, run `./setup.sh`, then run the three checks.
+
+## History
+
+- 25 Dec 2026: created the project, environment, notes and three product checks.
+- 25 Dec 2026: all three checks passed. The Marathi sentence came back word for word.
