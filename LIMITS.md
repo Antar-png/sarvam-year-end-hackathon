@@ -1,0 +1,40 @@
+# Known limits
+
+Things that don't work yet, so we can fix them later. When one is fixed, move it
+to the Fixed list with the date.
+
+## API log (the same for every app)
+
+| # | Limit | Possible fix |
+| --- | --- | --- |
+| 1 | Only sees calls sent through the recorder. Older calls and calls that skip it are missing | Compare our total with Settings > Usage on Sarvam's dashboard. We found no public API for past model calls |
+| 2 | Cost is worked out for chat models, Prism and Clef only. Other products are recorded, but their cost shows as unknown | Add prices per character, minute and page. Sarvam's replies for these don't include usage |
+| 3 | Uploaded audio and documents are saved as a size, not as content, and their model name is missed | Read the parts of an upload one by one |
+| 4 | Live (WebSocket) speech calls can't go through the recorder | Add WebSocket support |
+| 5 | Sarvam doesn't tell us which chips or how much memory a call used | None known. We use tokens, time and cost instead |
+| 6 | If a streamed reply is cut off, Sarvam may not send the token counts, so its cost is unknown | Estimate it and label it as an estimate |
+| 7 | The `ask` command calls Sarvam directly, so it appears in `report` but not in `logs` | Send it through the same recording code |
+
+## Product log (different for every product)
+
+| # | Limit | Possible fix |
+| --- | --- | --- |
+| 8 | Only OpenCode 2.x has its own reader. Its log format could change with an update | Add a small file in `coach/readers/` for each product |
+| 9 | The product must let you change the Sarvam address. Closed products may not | Read their exported logs instead |
+| 10 | `collect` runs when you ask, not by itself | Collect on a timer or before each report |
+| 11 | Events link to a call only through a tool ID. Other events are placed by time and session | Also match by session and time, marked as a guess |
+| 12 | We can't see if a person read or used a reply, unless the app sends an event saying so | Give apps a one-line way to report it |
+| 13 | We don't yet describe what kind of app it is or why it made a call | App cards: the user names the app, and 105B suggests a description |
+
+## Storage and privacy
+
+| # | Limit | Possible fix |
+| --- | --- | --- |
+| 14 | Full messages are saved as plain text on this computer. API keys sent with a call are removed, but other secrets typed in a message, and anything in a product's own log, are saved as they are | Let the user hide words or skip an app |
+| 15 | The log never gets smaller, and coding tools send a lot of text | Delete or shrink old entries |
+| 16 | `data/` is not on GitHub, so a cloud copy can disappear | Add an export command |
+| 17 | The recorder works only on the computer it runs on | Needs a login before it could be hosted |
+
+## Fixed
+
+Nothing yet.

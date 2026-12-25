@@ -1,4 +1,4 @@
-"""Sarvam chat prices, and the sum that turns tokens into rupees.
+"""Sarvam chat and decision prices, and the sum that turns tokens into rupees.
 
 Source: https://docs.sarvam.ai/api/getting-started/pricing (checked 25 Dec 2026)
 Prices are before GST. The sarvam-105b and deepseek prices are introductory,
@@ -16,8 +16,12 @@ PRICES = {
     "glm5.3-flash": ("13.5", "2.5", "45"),
     "gemma4": ("35", "10", "90"),
     "deepseekv4.1-flash-1017": ("14", "0.25", "55"),
+    "deepseekv4.1-flash-1017-interactive": ("25", "0.5", "105"),
     "deepseekv4.1-flash-1214": ("14", "0.25", "55"),
     "qwen38-27b": ("18", "5", "230"),
+    # These return decisions, not text, so only input is charged.
+    "sarvam-prism": ("4", "4", "0"),
+    "clef": ("20", "20", "0"),
 }
 
 

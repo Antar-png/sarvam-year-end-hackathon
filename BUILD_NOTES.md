@@ -20,8 +20,14 @@ file whenever something is added or changed.
 | `coach/tracker.py` | Sends a chat request and records its cost |
 | `coach/ledger.py` | Saves the record in `data/calls.db` |
 | `coach/report.py` | Adds up costs and finds repeats |
-| `coach/__main__.py` | The `ask` and `report` commands |
+| `coach/recorder.py` | Sits between an app and Sarvam, passes calls through and saves them |
+| `coach/logs.py` | Saves the API log and the product log in `data/calls.db` |
+| `coach/readers/` | One small file per product that reads that product's own log |
+| `coach/timeline.py` | Shows both logs together, in time order |
+| `coach/__main__.py` | The commands: `ask`, `report`, `record`, `collect`, `logs` |
 | `tests/test_coach.py` | Free tests with a pretend Sarvam client |
+| `tests/test_recorder.py` | Free tests for the recorder with a pretend Sarvam |
+| `LIMITS.md` | What doesn't work yet and how we could fix it |
 | `PLAN.md` | The idea and build order |
 | `HACKATHON.md` | Rules, points, prices and daily checklist |
 | `README.md` | Setup steps for other people |
@@ -40,7 +46,19 @@ not uploaded to GitHub.
   earlier one. The first is counted as needed, the later ones as extra.
 - **Costs** come from the token counts Sarvam returns, before GST. If a price is
   unknown, the report says so instead of guessing.
-- **Not recorded yet:** streaming calls, failed calls, and products other than chat.
+- **What doesn't work yet** is listed in `LIMITS.md`.
+
+## The two logs
+
+- **API log:** the recorder sees every call that passes through it, so its columns
+  are the same for all apps: time, app, model, full request, full reply, tokens,
+  speed, cost and errors.
+- **Product log:** every product is different. We pull out a few common fields when
+  they exist (time, kind, session, link, summary) and always keep the whole event.
+- **Three ways in** for product logs: a reader in `coach/readers/`, any log file, or
+  events the app sends to `/APP-NAME/events`.
+- **How they join:** a session ID and tool IDs appear on both sides. The recorder
+  only accepts apps on the same computer, and never saves the API key it passes on.
 
 ## If something breaks
 
@@ -75,3 +93,4 @@ Only do this for a reason, and not just before submitting. Change the version in
 - 25 Dec 2026: chose the Save More Money track and wrote the plan.
 - 25 Dec 2026: moved to the cloud. All three checks passed there too.
 - 25 Dec 2026: built the cost tracker, repeat finder and report. Tested with three real calls.
+- 25 Dec 2026: built the recorder, both logs and the OpenCode reader. Tested with a real OpenCode task and the Sarvam Python SDK.

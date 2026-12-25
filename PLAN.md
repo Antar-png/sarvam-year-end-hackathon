@@ -3,7 +3,11 @@
 **Track:** Save More Money
 **Idea:** a money coach for AI bills. It shows where the money goes, finds waste,
 suggests fixes and predicts next week's cost in rupees.
-**Status:** cost tracker and repeat finder built on 25 Dec 2026.
+**Status:** cost tracker, repeat finder and recorder built on 25 Dec 2026.
+**Focus now:** collecting full data from Sarvam and from the product using it. Sarvam
+only for now; bills from other AI services come later.
+**What counts as waste:** a call is waste if you could have got an equally good
+result for less money. If unsure, it counts as needed.
 
 ## How it works
 
