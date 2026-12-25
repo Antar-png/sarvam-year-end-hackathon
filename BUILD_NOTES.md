@@ -22,7 +22,7 @@ file whenever something is added or changed.
 | `PARTS.md` | What each part does and how to work on one alone |
 | `LIMITS.md` | What doesn't work yet and how we could fix it |
 | `DATA.md` | Explains the JSON file to whoever builds the web page |
-| `demo/` | Demo data: `data.json` for the web page, `calls.db` for trying the engine, `shop_app.py` made them |
+| `demo/` | Demo data: `data.json` for the web page, `calls.db` for trying the engine, `shop_app.py` made them. `past_days_made_up.csv` has made-up daily costs for the forecast |
 | `PLAN.md` | The idea and build order |
 | `HACKATHON.md` | Rules, points, prices and daily checklist |
 | `README.md` | Setup steps for other people |
@@ -125,3 +125,4 @@ Only do this for a reason, and not just before submitting. Change the version in
 - 25 Dec 2026: built the waste finder. Each question for Prism was first tried on 10 to 26 made-up cases with known answers. The first "is it easy?" question got 3 of 16 wrong, so it was reworded. The new one got all 24 right.
 - 25 Dec 2026: fixed a command's cost including other commands that ran at the same time.
 - 25 Dec 2026: built the advice step. 105B was first asked to warn when a test showed worse answers, and it forgot in 4 of 4 tries. Code now adds that warning.
+- 26 Dec 2026: built the forecast. Five simple methods were compared on pretend apps, and "the same as the last 7 days" was chosen.

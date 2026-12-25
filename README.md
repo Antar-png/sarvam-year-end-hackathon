@@ -95,7 +95,10 @@ curl http://127.0.0.1:8799/my-app/events -d '{"event": "email sent"}'   # sent b
 7. Get a few simple tips, written by 105B in your language:
    `.venv/bin/python -m coach advice my-app --language Hindi`
 
-8. See everything in time order: `.venv/bin/python -m coach logs`.
+8. Estimate the next 7 days: `.venv/bin/python -m coach forecast my-app`. It needs 7 full days.
+   If you know what older days cost, add them with `--days FILE`, one `2026-12-20,4.50` on each line.
+
+9. See everything in time order: `.venv/bin/python -m coach logs`.
    Add `--full 1` to see all that was saved for API call 1.
 
 Full messages and replies are saved on your computer in `data/calls.db`. Known
@@ -111,10 +114,9 @@ See [PARTS.md](PARTS.md) for the parts of the engine and [BUILD_NOTES.md](BUILD_
 
 Now: records Sarvam calls from any app you point at it, joins them with the app's
 own log, shows chat and Prism costs in rupees, finds five kinds of
-waste and writes simple tips to save money in 11 languages.
+waste, writes simple tips to save money in 11 languages and estimates the next 7 days.
 
-Planned: a prediction of next week's cost
-and reading bills from other AI services.
+Planned: reading bills from other AI services.
 
 ## Live link or demo video
 

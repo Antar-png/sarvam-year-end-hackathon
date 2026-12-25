@@ -11,6 +11,7 @@ note, so one can be changed without hurting the others.
 | [tasks](coach/tasks/README.md) | Prism matches each call to one task on the app's card. | `tasks` |
 | [waste](coach/waste/README.md) | Finds calls that could have cost less, and tests a fix | `waste` |
 | [advice](coach/advice/README.md) | 105B turns the waste into a few simple tips | `advice` |
+| [forecast](coach/forecast/README.md) | Estimates what the next 7 days will cost | `forecast` |
 | [timeline](coach/timeline/README.md) | Shows API calls and app activity together, in time order. | `logs` |
 | [spending](coach/spending/README.md) | Asks a recorded question, and adds up costs and exact repeats. | `ask` and `report` |
 | [page_data](coach/page_data/README.md) | Makes the one JSON file the web page reads. | `data` |
@@ -18,9 +19,9 @@ note, so one can be changed without hurting the others.
 
 ```
 recorder ─┐
-          ├─> database ─> study ─> database ─> tasks, waste, advice ─> database ─┬─> timeline
-collector ┘                                                                      ├─> spending
-                                                                                 └─> page_data ─> web page
+          ├─> database ─> study ─> database ─> tasks, waste, advice, forecast ─> database ─┬─> timeline
+collector ┘                                                                                ├─> spending
+                                                                                           └─> page_data ─> web page
 ```
 
 ## Rules

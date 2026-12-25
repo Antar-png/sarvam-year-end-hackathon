@@ -1,11 +1,11 @@
 """Everything the web page needs, as one JSON file. The shape is explained in DATA.md."""
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from decimal import Decimal
 
+from ..shared.days import india_day
 from ..shared.reading import answer_of
 from ..shared.waste_kinds import KINDS
 
-INDIA = timezone(timedelta(hours=5, minutes=30))
 COACH = "money-coach"  # our own AI calls, always shown apart from the user's spending
 
 
@@ -78,7 +78,7 @@ def build(store, ledger, app=None, demo=False):
                          "session": event["session"],
                          "caused_by_call": made_by.get(event["link"]) if event["link"] else None})
     problems = [c for c in calls if c["problem"]]
-    days = group(calls, lambda c: datetime.fromisoformat(c["time"]).astimezone(INDIA).date().isoformat())
+    days = group(calls, lambda c: india_day(c["time"]).isoformat())
     apps = group(calls, lambda c: c["app"])
     return {
         "demo": demo, "made_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -90,5 +90,5 @@ def build(store, ledger, app=None, demo=False):
         "days": [{"day": day, **total(group_)} for day, group_ in sorted(days.items())],
         "apps": sorted((app_data(a, c, store.card(a)) for a, c in apps.items()), key=lambda a: -a["cost"]),
         "timeline": sorted(timeline, key=lambda row: row["time"]),
-        "waste": waste_data(findings, runs), "advice": store.advice(app) or None, "forecast": None,
+        "waste": waste_data(findings, runs), "advice": store.advice(app) or None, "forecast": store.forecast(app),
     }

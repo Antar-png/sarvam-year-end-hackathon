@@ -21,7 +21,7 @@ its own and never needs the Sarvam key.
 | `timeline[]` | Everything that happened, oldest first |
 | `waste` | What could have been saved, see below. `null` until the waste finder has been run |
 | `advice[]` | Tips to save money, see below. `null` until they have been written |
-| `forecast` | `null` until the engine can do it. Show "coming soon" or hide it |
+| `forecast` | What the next 7 days may cost, see below. `null` until it has been run |
 
 **`apps[]`:** `id`, `type`, `about`, `unsure[]`, `studied`, `confirmed`, `calls`, `cost`,
 `calls_with_unknown_cost`, and `tasks[]` (`name`, `description`, `calls`, `cost`,
@@ -56,7 +56,22 @@ its own and never needs the Sarvam key.
 - `try_first`: `true` means show "Try it on a few requests first, and check the answers are still good"
 - `written_by`: `"105B"`, or `"code"` if the standard English text was used
 
+**`forecast`:**
+
+- `made`, `from`, `to`: when it was made, and the 7 days it is for
+- `cost`, `low`, `high`: the estimate and its likely range
+- `if_fixed`: the estimate if all the waste found were fixed, a best case. `null` if waste wasn't checked
+- `week_before`: the cost of the 7 days before the last 7. `null` with less than 14 days
+- `check`: a test on the last 7 days. `predicted`, `low`, `high`, `real` and `in_range`, or `null`
+- `calls_with_unknown_cost`: in the last 7 days
+- `days[]`: up to 28 days it is based on, oldest first: `day`, `cost` and `typed_in`
+  (`true` means the user typed it in, and it wasn't recorded)
+
 ## Rules for the page
+
+- Always call the forecast an estimate, and show its range.
+- Mark `typed_in` days differently from recorded ones. **In `demo/data.json` they are made up**,
+  so say "made-up days" there. They aren't part of `totals` or the top-level `days`.
 
 - Always show the `try_first` warning when it is `true`. The page must translate it itself.
 - An empty `tips` list means no waste was found.

@@ -8,7 +8,7 @@ import json
 import os
 import sqlite3
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 
@@ -39,6 +39,10 @@ class LogStore:
             db.execute("CREATE TABLE IF NOT EXISTS waste "
                        "(call INTEGER, app TEXT, kind TEXT, saving TEXT, sure REAL, PRIMARY KEY (call, kind))")
             db.execute("CREATE TABLE IF NOT EXISTS waste_run (app TEXT PRIMARY KEY, summary TEXT, proof TEXT)")
+            # typed_days: daily totals the user added. forecast: app "" means all apps together.
+            db.execute("CREATE TABLE IF NOT EXISTS typed_days "
+                       "(app TEXT, day TEXT, cost TEXT, PRIMARY KEY (app, day))")
+            db.execute("CREATE TABLE IF NOT EXISTS forecast (app TEXT PRIMARY KEY, made TEXT, result TEXT)")
             db.execute("CREATE TABLE IF NOT EXISTS advice "
                        "(app TEXT, language TEXT, made TEXT, tips TEXT, PRIMARY KEY (app, language))")
         os.chmod(self.path, 0o600)  # full messages are inside: only this user may read it
@@ -116,6 +120,7 @@ class LogStore:
             old = db.execute("SELECT * FROM waste WHERE app = ?", (app,)).fetchall()
             if sorted(old) != sorted(rows):  # advice about older findings would be wrong now
                 db.execute("DELETE FROM advice WHERE app = ?", (app,))
+                db.execute("DELETE FROM forecast WHERE app IN (?, '')", (app,))
             db.execute("DELETE FROM waste WHERE app = ?", (app,))
             db.executemany("INSERT INTO waste VALUES (?, ?, ?, ?, ?)", rows)
             db.execute("INSERT INTO waste_run (app, summary) VALUES (?, ?) "
@@ -131,6 +136,29 @@ class LogStore:
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("INSERT OR REPLACE INTO advice VALUES (?, ?, ?, ?)",
                        (app, language, made, json.dumps(tips, ensure_ascii=False)))
+
+    def save_typed_days(self, app, days):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.executemany("INSERT OR REPLACE INTO typed_days VALUES (?, ?, ?)",
+                           [(app, str(day), str(cost)) for day, cost in days.items()])
+
+    def typed_days(self, app=None):
+        """{app: {day: cost}}"""
+        days = {}
+        with closing(sqlite3.connect(self.path)) as db:
+            for name, day, cost in db.execute("SELECT * FROM typed_days WHERE ? IS NULL OR app = ?", (app, app)):
+                days.setdefault(name, {})[date.fromisoformat(day)] = Decimal(cost)
+        return days
+
+    def save_forecast(self, app, result):
+        made = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("INSERT OR REPLACE INTO forecast VALUES (?, ?, ?)", (app or "", made, json.dumps(result)))
+
+    def forecast(self, app=None):
+        with closing(sqlite3.connect(self.path)) as db:
+            row = db.execute("SELECT made, result FROM forecast WHERE app = ?", (app or "",)).fetchone()
+        return row and {"made": row[0], **json.loads(row[1])}
 
     def advice(self, app=None):
         """All saved advice, one entry for each app and language."""

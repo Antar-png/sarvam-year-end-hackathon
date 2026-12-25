@@ -1,6 +1,6 @@
 {
   "demo": true,
-  "made_at": "2026-12-25T18:52:17+00:00",
+  "made_at": "2026-12-25T18:56:04+00:00",
   "currency": "INR",
   "before_gst": true,
   "totals": {
@@ -981,5 +981,129 @@
       ]
     }
   ],
-  "forecast": null
+  "forecast": {
+    "made": "2026-12-25T18:55:41+00:00",
+    "from": "2026-12-25",
+    "to": "2026-12-31",
+    "low": 1.1259359380692424,
+    "cost": 1.2378,
+    "high": 1.3496640619307576,
+    "week_before": 1.2196,
+    "check": {
+      "low": 1.0434932691253946,
+      "predicted": 1.2196,
+      "high": 1.3957067308746054,
+      "real": 1.2378,
+      "in_range": true
+    },
+    "if_fixed": 0.44753502555574715,
+    "calls_with_unknown_cost": 0,
+    "days": [
+      {
+        "day": "2026-12-04",
+        "cost": 0.1321,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-05",
+        "cost": 0.2125,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-06",
+        "cost": 0.1931,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-07",
+        "cost": 0.1623,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-08",
+        "cost": 0.1641,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-09",
+        "cost": 0.1179,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-10",
+        "cost": 0.1136,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-11",
+        "cost": 0.1816,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-12",
+        "cost": 0.1808,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-13",
+        "cost": 0.178,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-14",
+        "cost": 0.1946,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-15",
+        "cost": 0.1513,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-16",
+        "cost": 0.1815,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-17",
+        "cost": 0.1518,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-18",
+        "cost": 0.1652,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-19",
+        "cost": 0.1686,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-20",
+        "cost": 0.2226,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-21",
+        "cost": 0.1841,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-22",
+        "cost": 0.1557,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-23",
+        "cost": 0.1737,
+        "typed_in": true
+      },
+      {
+        "day": "2026-12-24",
+        "cost": 0.1679,
+        "typed_in": true
+      }
+    ]
+  }
 }
