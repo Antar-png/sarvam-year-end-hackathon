@@ -9,7 +9,7 @@ user runs the study again.
 import json
 import re
 
-from .logs import as_time, dig
+from .logs import answer_of, as_time, dig, load
 
 MODEL = "sarvam-105b"
 FIELDS = {
@@ -62,27 +62,25 @@ def spread(items, count):
     return [items[i * (len(items) - 1) // (count - 1)] for i in range(count)]
 
 
-def load(text):
-    try:
-        value = json.loads(text)
-        return value if isinstance(value, dict) else {}
-    except (TypeError, ValueError):
-        return {}
+def describe(call):
+    """A short, safe summary of one call: what was asked and what came back."""
+    request, answer = load(call["request"]), answer_of(call)
+    system = next((m.get("content") for m in request.get("messages") or []
+                   if isinstance(m, dict) and m.get("role") == "system"), None)
+    if isinstance(request.get("questions"), dict):  # Prism: the questions are the instructions
+        system = json.dumps(request["questions"], ensure_ascii=False)
+    return {"model": call["model"], "path": call["path"],
+            "instructions": shrink(system, 1500) if system else None,
+            "asked": shrink(call["asked"], 400), "reply": shrink(answer["text"], 400),
+            "tools_used": [t["name"] for t in answer["tools"]]}
 
 
 def sample_calls(calls, count=6):
     different = {}
     for call in calls:
-        request = load(call["request"])
-        messages = [m for m in request.get("messages") or [] if isinstance(m, dict)]
-        said = {role: [m.get("content") for m in messages if m.get("role") == role]
-                for role in ("system", "user")}
-        sample = {"model": call["model"],
-                  "instructions": shrink(said["system"][0], 1500) if said["system"] else None,
-                  "asked": shrink(said["user"][-1] if said["user"] else
-                                  {k: v for k, v in request.items() if k != "model"}, 400),
-                  "reply": shrink(call["reply"], 400)}
-        different.setdefault(json.dumps(sample["asked"], ensure_ascii=False), sample)
+        sample = describe(call)
+        different.setdefault(json.dumps([sample["path"], sample["asked"], sample["tools_used"]],
+                                        ensure_ascii=False), sample)
     chosen, seen = spread(list(different.values()), count), set()
     for sample in chosen:  # long instructions are usually the same every time: send them once
         if sample["instructions"] in seen:

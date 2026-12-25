@@ -82,7 +82,10 @@ curl http://127.0.0.1:8799/my-app/events -d '{"event": "email sent"}'   # sent b
 .venv/bin/python -m coach card my-app --confirm                      # if it is right
 ```
 
-5. See everything in time order: `.venv/bin/python -m coach logs`.
+5. Let Prism match each call to one of the app's tasks, to see the cost of each task:
+   `.venv/bin/python -m coach tasks my-app`
+
+6. See everything in time order: `.venv/bin/python -m coach logs`.
    Add `--full 1` to see all that was saved for API call 1.
 
 Full messages and replies are saved on your computer in `data/calls.db`. Known

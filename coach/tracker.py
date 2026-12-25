@@ -28,7 +28,6 @@ class Tracker:
         if settings.get("stream"):
             raise ValueError("Streaming calls can't be recorded yet. Remove stream=True.")
         response = self.client.chat.completions_v2(model=model, messages=messages, **settings)
-
         usage = response.usage
         tokens_in = tokens_cached = tokens_out = cost = None
         if usage:
@@ -41,5 +40,17 @@ class Tracker:
             fingerprint=fingerprint(model, messages, settings),
             input_tokens=tokens_in, cached_tokens=tokens_cached,
             output_tokens=tokens_out, cost=cost,
+        )
+        return response
+
+    def decide(self, *, model, state, questions, label="general"):
+        """Ask Prism a typed question and record the cost."""
+        response = self.client.decisions.create(model=model, state=state, questions=questions)
+        tokens = response.usage.input_tokens if response.usage else None
+        self.ledger.add(
+            label=label, model=model, question=" ".join(str(state).split())[:80],
+            fingerprint=fingerprint(model, state, questions),
+            input_tokens=tokens, cached_tokens=0, output_tokens=0,
+            cost=None if tokens is None else cost_in_rupees(model, tokens, 0, 0),
         )
         return response

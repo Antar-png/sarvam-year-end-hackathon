@@ -24,7 +24,8 @@ to the Fixed list with the date.
 | 10 | `collect` runs when you ask, not by itself | Collect on a timer or before each report |
 | 11 | Events link to a call only through a tool ID. Other events are placed by time and session | Also match by session and time, marked as a guess |
 | 12 | We can't see if a person read or used a reply, unless the app sends an event saying so | Give apps a one-line way to report it |
-| 13 | App cards list an app's tasks, but we don't yet say which task each call was for | Ask Prism to match each call to a task on the card |
+| 13 | Matching a call to a task costs about ₹0.001 to ₹0.002. That is more than some tiny calls cost themselves | Match a sample of similar calls, then let code copy the answer |
+| 22 | Studying an app again can change its task names, so its calls must be matched again | Keep old tasks that still fit |
 | 18 | 105B studies a small sample, so a rare task can be missed, and a card can be wrong | The user checks the card, and can study again with `--note` |
 | 19 | Log rules need a log with one JSON event per line. Plain text lines are kept, but not understood | Let 105B suggest a pattern for plain text lines |
 | 20 | The user still has to point to the app's log file | Look in the usual places |
@@ -41,4 +42,5 @@ to the Fixed list with the date.
 
 ## Fixed
 
-- 25 Dec 2026: we didn't know what kind of app was making the calls. App cards now describe it (part of 13).
+- 25 Dec 2026: we didn't know what kind of app was making the calls. App cards now describe it.
+- 25 Dec 2026: we didn't know why each call was made. Prism now matches it to a task on the card.

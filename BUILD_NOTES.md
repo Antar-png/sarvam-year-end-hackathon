@@ -24,11 +24,16 @@ file whenever something is added or changed.
 | `coach/logs.py` | Saves the API log and the product log in `data/calls.db` |
 | `coach/readers/` | One small file per product that reads that product's own log |
 | `coach/study.py` | 105B studies an app once and writes its card and log rules |
+| `coach/tasks.py` | Prism matches each call to a task on the app's card |
+| `coach/data.py` | Puts everything the web page needs into one JSON file |
 | `coach/timeline.py` | Shows both logs together, in time order |
-| `coach/__main__.py` | The commands: `ask`, `report`, `record`, `collect`, `logs`, `study`, `card` |
+| `coach/__main__.py` | The commands: `ask`, `report`, `record`, `collect`, `logs`, `study`, `card`, `tasks`, `data` |
 | `tests/test_coach.py` | Free tests with a pretend Sarvam client |
 | `tests/test_recorder.py` | Free tests for the recorder with a pretend Sarvam |
 | `tests/test_study.py` | Free tests for the app study with a pretend 105B |
+| `tests/test_tasks.py` | Free tests for task matching and the page data |
+| `DATA.md` | Explains the JSON file to whoever builds the web page |
+| `demo/data.json` | Demo data to build the page with |
 | `LIMITS.md` | What doesn't work yet and how we could fix it |
 | `PLAN.md` | The idea and build order |
 | `HACKATHON.md` | Rules, points, prices and daily checklist |
@@ -76,6 +81,12 @@ not uploaded to GitHub.
 A blank answer, or one that only repeats the app's name, is retried once. The study's
 own cost is recorded under `money-coach`.
 
+## How Prism matches calls to tasks
+
+`sarvam-prism` sees a short summary of a call and the app's task list, and picks one.
+If it is less than 60% sure, the call is marked "not sure". Identical requests are
+asked about once. Costs per task are then added up by normal code.
+
 ## If something breaks
 
 | Problem | Fix |
@@ -112,3 +123,4 @@ Only do this for a reason, and not just before submitting. Change the version in
 - 25 Dec 2026: built the recorder, both logs and the OpenCode reader. Tested with a real OpenCode task and the Sarvam Python SDK.
 - 25 Dec 2026: built app cards and log rules. Tested on OpenCode and a small demo shop chatbot with an unhelpful name and odd log fields.
 - 25 Dec 2026: the recorder now marks calls that hit the length limit, including paid calls that gave no answer.
+- 25 Dec 2026: Prism now matches calls to tasks, and `coach data` makes the file for the web page. On the demo shop app, 6 of 6 calls were matched correctly.

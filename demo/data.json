@@ -1,0 +1,274 @@
+{
+  "demo": true,
+  "made_at": "2026-12-25T17:32:34+00:00",
+  "currency": "INR",
+  "before_gst": true,
+  "totals": {
+    "calls": 6,
+    "cost": 0.035505,
+    "calls_with_unknown_cost": 0,
+    "problem_calls": 0,
+    "problem_cost": 0.0,
+    "coach_cost": null
+  },
+  "days": [
+    {
+      "day": "2026-12-25",
+      "calls": 6,
+      "cost": 0.035505,
+      "calls_with_unknown_cost": 0
+    }
+  ],
+  "apps": [
+    {
+      "id": "app-x",
+      "type": "grocery store chat app",
+      "about": "It is a chat app for a small grocery store called Sharma General Store. It helps customers place orders and ask questions in Hinglish.",
+      "unsure": [
+        "The app may also save the order to a basket and record the amount."
+      ],
+      "studied": true,
+      "confirmed": false,
+      "calls": 6,
+      "cost": 0.035505,
+      "calls_with_unknown_cost": 0,
+      "tasks": [
+        {
+          "name": "order check",
+          "description": "It checks if a customer message is an order using a model called sarvam-prism.",
+          "calls": 3,
+          "cost": 0.000492,
+          "calls_with_unknown_cost": 0
+        },
+        {
+          "name": "answer question",
+          "description": "It uses another model to reply to customer questions in short Hinglish lines.",
+          "calls": 3,
+          "cost": 0.035013,
+          "calls_with_unknown_cost": 0
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "source": "app",
+      "time": "2026-12-25T12:33:37.585+00:00",
+      "app": "app-x",
+      "action": "msg_in",
+      "summary": "2 kilo atta aur 1 litre doodh bhej do",
+      "session": "v1",
+      "caused_by_call": null
+    },
+    {
+      "source": "sarvam",
+      "time": "2026-12-25T12:33:37.611+00:00",
+      "app": "app-x",
+      "call": 5,
+      "model": "sarvam-prism",
+      "task": "order check",
+      "task_sure": 0.9712437391281128,
+      "asked": "2 kilo atta aur 1 litre doodh bhej do",
+      "reply": "{\"order\": {\"type\": \"noul\", \"noul\": 0.9532377123832703}}",
+      "tools": [],
+      "tokens": {
+        "in": 44,
+        "reused": 0,
+        "out": 0,
+        "thinking": null
+      },
+      "seconds": 0.994,
+      "problem": null,
+      "cost": 0.000176
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T12:33:38.610+00:00",
+      "app": "app-x",
+      "action": "sorted",
+      "summary": "order",
+      "session": "v1",
+      "caused_by_call": null
+    },
+    {
+      "source": "sarvam",
+      "time": "2026-12-25T12:33:38.620+00:00",
+      "app": "app-x",
+      "call": 6,
+      "model": "sarvam-105b",
+      "task": "answer question",
+      "task_sure": 0.9455212950706482,
+      "asked": "2 kilo atta aur 1 litre doodh bhej do",
+      "reply": "Ji, 2 kilo atta aur 1 litre doodh Sharma General Store se dispatch ho chuka hai.",
+      "tools": [],
+      "tokens": {
+        "in": 42,
+        "reused": 32,
+        "out": 360,
+        "thinking": 335
+      },
+      "seconds": 1.398,
+      "problem": null,
+      "cost": 0.009108
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T12:33:40.022+00:00",
+      "app": "app-x",
+      "action": "wa_sent",
+      "summary": "Ji, 2 kilo atta aur 1 litre doodh Sharma General Store se dispatch ho chuka hai.",
+      "session": "v1",
+      "caused_by_call": null
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T12:33:40.022+00:00",
+      "app": "app-x",
+      "action": "basket_saved",
+      "summary": "2 items",
+      "session": "v1",
+      "caused_by_call": null
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T12:33:40.022+00:00",
+      "app": "app-x",
+      "action": "msg_in",
+      "summary": "Dukaan kitne baje band hoti hai?",
+      "session": "v2",
+      "caused_by_call": null
+    },
+    {
+      "source": "sarvam",
+      "time": "2026-12-25T12:33:40.033+00:00",
+      "app": "app-x",
+      "call": 7,
+      "model": "sarvam-prism",
+      "task": "order check",
+      "task_sure": 0.9741795063018799,
+      "asked": "Dukaan kitne baje band hoti hai?",
+      "reply": "{\"order\": {\"type\": \"noul\", \"noul\": 0.04260503500699997}}",
+      "tools": [],
+      "tokens": {
+        "in": 41,
+        "reused": 0,
+        "out": 0,
+        "thinking": null
+      },
+      "seconds": 0.353,
+      "problem": null,
+      "cost": 0.000164
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T12:33:40.390+00:00",
+      "app": "app-x",
+      "action": "sorted",
+      "summary": "question",
+      "session": "v2",
+      "caused_by_call": null
+    },
+    {
+      "source": "sarvam",
+      "time": "2026-12-25T12:33:40.400+00:00",
+      "app": "app-x",
+      "call": 8,
+      "model": "sarvam-105b",
+      "task": "answer question",
+      "task_sure": 0.9697317481040955,
+      "asked": "Dukaan kitne baje band hoti hai?",
+      "reply": "Sharma General Store raat 9 baje band ho jaati hai.",
+      "tools": [],
+      "tokens": {
+        "in": 40,
+        "reused": 0,
+        "out": 414,
+        "thinking": 397
+      },
+      "seconds": 1.522,
+      "problem": null,
+      "cost": 0.01075
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T12:33:41.927+00:00",
+      "app": "app-x",
+      "action": "wa_sent",
+      "summary": "Sharma General Store raat 9 baje band ho jaati hai.",
+      "session": "v2",
+      "caused_by_call": null
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T12:33:41.927+00:00",
+      "app": "app-x",
+      "action": "msg_in",
+      "summary": "Mera order abhi tak nahi aaya",
+      "session": "v3",
+      "caused_by_call": null
+    },
+    {
+      "source": "sarvam",
+      "time": "2026-12-25T12:33:41.937+00:00",
+      "app": "app-x",
+      "call": 9,
+      "model": "sarvam-prism",
+      "task": "order check",
+      "task_sure": 0.9772815108299255,
+      "asked": "Mera order abhi tak nahi aaya",
+      "reply": "{\"order\": {\"type\": \"noul\", \"noul\": 0.03172546625137329}}",
+      "tools": [],
+      "tokens": {
+        "in": 38,
+        "reused": 0,
+        "out": 0,
+        "thinking": null
+      },
+      "seconds": 0.352,
+      "problem": null,
+      "cost": 0.000152
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T12:33:42.294+00:00",
+      "app": "app-x",
+      "action": "sorted",
+      "summary": "question",
+      "session": "v3",
+      "caused_by_call": null
+    },
+    {
+      "source": "sarvam",
+      "time": "2026-12-25T12:33:42.319+00:00",
+      "app": "app-x",
+      "call": 10,
+      "model": "sarvam-105b",
+      "task": "answer question",
+      "task_sure": 0.9631588459014893,
+      "asked": "Mera order abhi tak nahi aaya",
+      "reply": "Sharma General Store ki taraf se maafi, aapka order jald aap tak pahunchega.",
+      "tools": [],
+      "tokens": {
+        "in": 38,
+        "reused": 0,
+        "out": 591,
+        "thinking": 567
+      },
+      "seconds": 2.939,
+      "problem": null,
+      "cost": 0.015155
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T12:33:45.264+00:00",
+      "app": "app-x",
+      "action": "wa_sent",
+      "summary": "Sharma General Store ki taraf se maafi, aapka order jald aap tak pahunchega.",
+      "session": "v3",
+      "caused_by_call": null
+    }
+  ],
+  "waste": null,
+  "advice": null,
+  "forecast": null
+}

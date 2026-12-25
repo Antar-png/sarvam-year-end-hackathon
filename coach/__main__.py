@@ -1,14 +1,15 @@
-"""Commands: ask, report, record, collect, logs, study and card. Run with --help to see them."""
+"""Commands: ask, report, record, collect, logs, study, card, tasks and data. Run with --help to see them."""
 import argparse
 import json
 import os
 import sys
+from pathlib import Path
 
 from dotenv import load_dotenv
 from sarvamai import SarvamAI
 from sarvamai.core.api_error import ApiError
 
-from . import readers, study, timeline
+from . import data, readers, study, tasks, timeline
 from .ledger import DEFAULT_PATH, Ledger
 from .logs import LogStore, dig
 from .recorder import PORT, make_server
@@ -84,6 +85,33 @@ def run_card(args):
     print(study.as_text(args.app, store.card(args.app)))
 
 
+def run_tasks(args):
+    store, ledger = LogStore(), Ledger()
+    before = len(ledger.calls())
+    try:
+        result = tasks.match(args.app, store, Tracker(sarvam(), ledger), args.limit)
+    except ValueError as error:
+        sys.exit(str(error))
+    except ApiError as error:
+        sys.exit(f"Sarvam returned an error: HTTP {error.status_code}. Matched calls were kept.")
+    cost = sum(call["cost"] or 0 for call in ledger.calls()[before:])
+    print(f"Matched {result['matched']} call(s). Asked Prism {result['asked']} time(s) for {rupees(cost)}.")
+    if result["left"]:
+        print(f"{result['left']} call(s) are left. Run it again to continue.")
+    card = data.build(store, ledger, args.app)["apps"][0]
+    for task in card["tasks"]:
+        print(f"  {task['name']}: {task['calls']} call(s), {rupees(task['cost'])}")
+
+
+def run_data(args):
+    text = json.dumps(data.build(LogStore(), Ledger(), args.app, args.demo), indent=2, ensure_ascii=False)
+    if not args.save:
+        print(text)
+        return
+    Path(args.save).write_text(text + "\n")
+    print(f"Saved {args.save}")
+
+
 def sarvam():
     load_dotenv(DEFAULT_PATH.parent.parent / ".env")
     key = os.environ.get("SARVAM_API_KEY", "").strip()
@@ -93,7 +121,7 @@ def sarvam():
 
 
 COMMANDS = {"record": run_record, "collect": run_collect, "logs": run_logs,
-            "study": run_study, "card": run_card}
+            "study": run_study, "card": run_card, "tasks": run_tasks, "data": run_data}
 
 
 def main():
@@ -118,6 +146,13 @@ def main():
     card = commands.add_parser("card", help="show an app's card")
     card.add_argument("app")
     card.add_argument("--confirm", action="store_true", help="mark the card as correct")
+    match = commands.add_parser("tasks", help="Prism matches each call to a task on the app's card")
+    match.add_argument("app")
+    match.add_argument("--limit", type=int, default=200, help="most questions to ask Prism in one go")
+    page = commands.add_parser("data", help="everything the web page needs, as JSON")
+    page.add_argument("--app", help="only this app")
+    page.add_argument("--demo", action="store_true", help="mark it as demo data")
+    page.add_argument("--save", metavar="FILE", help="write to a file instead of the screen")
     args = parser.parse_args()
     if args.command in COMMANDS:
         COMMANDS[args.command](args)

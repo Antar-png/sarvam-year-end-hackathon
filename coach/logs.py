@@ -16,7 +16,7 @@ from .ledger import DEFAULT_PATH
 
 API = ("time", "app", "path", "status", "problem", "model", "request_id", "session",
        "first_seconds", "total_seconds", "input_tokens", "cached_tokens", "output_tokens",
-       "thinking_tokens", "cost", "client", "request", "reply")
+       "thinking_tokens", "cost", "client", "request", "reply", "task", "task_sure")
 PRODUCT = ("time", "app", "kind", "session", "link", "summary", "event_id", "data")
 
 # Different products use different names for the same thing. First match wins.
@@ -62,12 +62,48 @@ def as_time(value):
         return None
 
 
+def load(text):
+    """Read saved JSON. Anything else gives an empty dictionary."""
+    try:
+        value = json.loads(text)
+        return value if isinstance(value, dict) else {}
+    except (TypeError, ValueError):
+        return {}
+
+
+def question_of(call):
+    """The newest thing the app asked for in this call, as text."""
+    request = load(call["request"])
+    messages = [m for m in request.get("messages") or [] if isinstance(m, dict)]
+    asked = next((m.get("content") for m in reversed(messages) if m.get("role") == "user"), None)
+    for name in ("state", "input", "text"):
+        asked = asked or request.get(name)
+    return asked if isinstance(asked, str) else json.dumps(asked, ensure_ascii=False) if asked else ""
+
+
+def answer_of(call):
+    """Sarvam's reply as plain text, and any tools it told the app to use."""
+    reply = load(call["reply"])
+    message = ((reply.get("choices") or [{}])[0].get("message")) or reply
+    tools = [{"id": t.get("id"), "name": t.get("name") or (t.get("function") or {}).get("name")}
+             for t in message.get("tool_calls") or []]
+    text = message.get("content")
+    if not isinstance(text, str):
+        text = json.dumps(reply["answers"], ensure_ascii=False) if reply.get("answers") else (
+            reply.get("translated_text") or reply.get("transcript") or "")
+    return {"text": text.strip(), "tools": tools}
+
+
 class LogStore:
     def __init__(self, path=DEFAULT_PATH):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("BEGIN IMMEDIATE")  # if two commands start together, one waits
             db.execute(f"CREATE TABLE IF NOT EXISTS api_log (id INTEGER PRIMARY KEY, {', '.join(API)})")
+            have = {column[1] for column in db.execute("PRAGMA table_info(api_log)")}
+            for column in set(API) - have:  # logs made by an older version
+                db.execute(f"ALTER TABLE api_log ADD COLUMN {column}")
             db.execute(f"CREATE TABLE IF NOT EXISTS product_log (id INTEGER PRIMARY KEY, "
                        f"{', '.join(PRODUCT)}, UNIQUE (app, event_id))")
             db.execute("CREATE TABLE IF NOT EXISTS app_card "
@@ -104,6 +140,8 @@ class LogStore:
             db.execute("INSERT OR REPLACE INTO app_card VALUES (?, ?, 0, ?, ?)",
                        (app, datetime.now(timezone.utc).isoformat(timespec="seconds"),
                         json.dumps(card, ensure_ascii=False), json.dumps(rules)))
+            # The new card may have different tasks, so calls must be matched again.
+            db.execute("UPDATE api_log SET task = NULL, task_sure = NULL WHERE app = ?", (app,))
             for number, time, data in db.execute(
                     "SELECT id, time, data FROM product_log WHERE app = ?", (app,)).fetchall():
                 event = json.loads(data)
@@ -112,6 +150,11 @@ class LogStore:
                     db.execute("UPDATE product_log SET time = ?, kind = ?, session = ?, link = ?, "
                                "summary = ? WHERE id = ?",
                                (new.pop("time") or time, *new.values(), number))
+
+    def set_tasks(self, tasks):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.executemany("UPDATE api_log SET task = ?, task_sure = ? WHERE id = ?",
+                           [(task, sure, number) for number, (task, sure) in tasks.items()])
 
     def confirm_card(self, app):
         with closing(sqlite3.connect(self.path)) as db, db:
@@ -134,6 +177,7 @@ class LogStore:
         calls = self._read("api_log", API, app)
         for call in calls:
             call["cost"] = None if call["cost"] is None else Decimal(call["cost"])
+            call["asked"] = question_of(call)
         return calls
 
     def product(self, app=None):
