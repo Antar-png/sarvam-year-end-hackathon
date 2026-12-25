@@ -40,6 +40,17 @@ not uploaded to GitHub.
 | HTTP 429 | Too many requests. Wait a minute and try again |
 | Key was shared or uploaded by mistake | Delete it on the Sarvam key page at once and make a new one |
 
+## Running in the cloud
+
+The Sarvam key is saved as a network secret for `api.sarvam.ai` in the
+cloud environment, sent as the `api-subscription-key` header. The code never sees
+it, so give it a placeholder:
+
+```
+./setup.sh
+SARVAM_API_KEY=proxy-injected .venv/bin/python checks/check_chat.py
+```
+
 ## Updating packages
 
 Only do this for a reason, and not just before submitting. Change the version in
@@ -50,3 +61,4 @@ Only do this for a reason, and not just before submitting. Change the version in
 - 25 Dec 2026: created the project, environment, notes and three product checks.
 - 25 Dec 2026: all three checks passed. The Marathi sentence came back word for word.
 - 25 Dec 2026: chose the Save More Money track and wrote the plan.
+- 25 Dec 2026: moved to the cloud. All three checks passed there too.
