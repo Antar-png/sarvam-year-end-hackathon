@@ -124,3 +124,4 @@ Only do this for a reason, and not just before submitting. Change the version in
 - 25 Dec 2026: split the engine into separate parts, with a test that keeps them separate. Commands and results stayed the same.
 - 25 Dec 2026: built the waste finder. Each question for Prism was first tried on 10 to 26 made-up cases with known answers. The first "is it easy?" question got 3 of 16 wrong, so it was reworded. The new one got all 24 right.
 - 25 Dec 2026: fixed a command's cost including other commands that ran at the same time.
+- 25 Dec 2026: built the advice step. 105B was first asked to warn when a test showed worse answers, and it forgot in 4 of 4 tries. Code now adds that warning.

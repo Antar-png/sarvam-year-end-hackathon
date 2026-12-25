@@ -1,6 +1,6 @@
 {
   "demo": true,
-  "made_at": "2026-12-25T18:48:32+00:00",
+  "made_at": "2026-12-25T18:52:17+00:00",
   "currency": "INR",
   "before_gst": true,
   "totals": {
@@ -695,6 +695,291 @@
       }
     ]
   },
-  "advice": null,
+  "advice": [
+    {
+      "app": "demo-shop",
+      "language": "English",
+      "made": "2026-12-25T18:52:08+00:00",
+      "tips": [
+        {
+          "kind": "thinking",
+          "calls": [
+            14,
+            18,
+            12
+          ],
+          "saving": 0.052575,
+          "estimate": true,
+          "how": "Turn thinking off for this task: set reasoning_effort to \"none\".",
+          "test": {
+            "tested": 3,
+            "as_good": 2
+          },
+          "try_first": true,
+          "tasks": [
+            "order check",
+            "store info"
+          ],
+          "title": "Turn thinking off for this task",
+          "text": "The AI does hidden thinking when customers ask for order checks or store info. Turn off the thinking step for these tasks in the app.",
+          "written_by": "105B"
+        },
+        {
+          "kind": "repeat",
+          "calls": [
+            22,
+            16,
+            21,
+            15
+          ],
+          "saving": 0.035372,
+          "estimate": false,
+          "how": "Save the first answer and use it again.",
+          "test": null,
+          "try_first": false,
+          "tasks": [
+            "order check",
+            "store info"
+          ],
+          "title": "Save the first answer and use it again",
+          "text": "The same request is paid for again instead of using a saved answer. Save the first reply and reuse it for order check and store info in the app.",
+          "written_by": "105B"
+        },
+        {
+          "kind": "wrong_tool",
+          "calls": [
+            19,
+            13,
+            17,
+            11
+          ],
+          "saving": 0.025659,
+          "estimate": true,
+          "how": "Use Sarvam Prism, which picks an answer for a lower price.",
+          "test": null,
+          "try_first": true,
+          "tasks": [
+            "order check"
+          ],
+          "title": "Use Sarvam Prism for picking answers",
+          "text": "A chat model is used just to pick from a fixed set of answers for order check. Use Sarvam Prism instead to pick the answer for a lower price in the app.",
+          "written_by": "105B"
+        }
+      ]
+    },
+    {
+      "app": "demo-shop",
+      "language": "Hindi",
+      "made": "2026-12-25T18:52:08+00:00",
+      "tips": [
+        {
+          "kind": "thinking",
+          "calls": [
+            14,
+            18,
+            12
+          ],
+          "saving": 0.052575,
+          "estimate": true,
+          "how": "Turn thinking off for this task: set reasoning_effort to \"none\".",
+          "test": {
+            "tested": 3,
+            "as_good": 2
+          },
+          "try_first": true,
+          "tasks": [
+            "order check",
+            "store info"
+          ],
+          "title": "आसान काम के लिए सोच बंद करें",
+          "text": "इस ऐप में आसान सवालों के लिए एआई बहुत ज्यादा अंदरूनी सोच करता है। आप order check और store info में इस काम के लिए सोच को बंद कर दें।",
+          "written_by": "105B"
+        },
+        {
+          "kind": "repeat",
+          "calls": [
+            22,
+            16,
+            21,
+            15
+          ],
+          "saving": 0.035372,
+          "estimate": false,
+          "how": "Save the first answer and use it again.",
+          "test": null,
+          "try_first": false,
+          "tasks": [
+            "order check",
+            "store info"
+          ],
+          "title": "पहली बार का जवाब दोबारा इस्तेमाल करें",
+          "text": "इस ऐप में एक ही सवाल के लिए बार-बार पैसे दिए गए जबकि पहला जवाब ही काम आ सकता था। आप order check और store info में पहला जवाब सेव करके उसे ही दोबारा इस्तेमाल करें।",
+          "written_by": "105B"
+        },
+        {
+          "kind": "wrong_tool",
+          "calls": [
+            19,
+            13,
+            17,
+            11
+          ],
+          "saving": 0.025659,
+          "estimate": true,
+          "how": "Use Sarvam Prism, which picks an answer for a lower price.",
+          "test": null,
+          "try_first": true,
+          "tasks": [
+            "order check"
+          ],
+          "title": "तय जवाब चुनने के लिए Prism का इस्तेमाल करें",
+          "text": "इस ऐप में order check के लिए एक चैट मॉडल का इस्तेमाल सिर्फ तय जवाबों में से एक चुनने के लिए किया गया। आप वहां Sarvam Prism का इस्तेमाल करें जो कम कीमत पर जवाब चुनता है।",
+          "written_by": "105B"
+        }
+      ]
+    },
+    {
+      "app": "demo-shop",
+      "language": "Hinglish",
+      "made": "2026-12-25T18:52:08+00:00",
+      "tips": [
+        {
+          "kind": "thinking",
+          "calls": [
+            14,
+            18,
+            12
+          ],
+          "saving": 0.052575,
+          "estimate": true,
+          "how": "Turn thinking off for this task: set reasoning_effort to \"none\".",
+          "test": {
+            "tested": 3,
+            "as_good": 2
+          },
+          "try_first": true,
+          "tasks": [
+            "order check",
+            "store info"
+          ],
+          "title": "Easy requests ke liye thinking band karein",
+          "text": "Is app mein aasaan sawalon ke liye AI bahut zyada hidden thinking karta hai. Isko order check aur store info wale tasks mein band karke simple reply set karein.",
+          "written_by": "105B"
+        },
+        {
+          "kind": "repeat",
+          "calls": [
+            22,
+            16,
+            21,
+            15
+          ],
+          "saving": 0.035372,
+          "estimate": false,
+          "how": "Save the first answer and use it again.",
+          "test": null,
+          "try_first": false,
+          "tasks": [
+            "order check",
+            "store info"
+          ],
+          "title": "Pehli reply ko save karke dobara use karein",
+          "text": "Yahan ek hi request ke liye baar baar paise diye gaye kyunki pehla jawab use nahi kiya gaya. Order check aur store info mein pehla jawab save karke aage use karein.",
+          "written_by": "105B"
+        },
+        {
+          "kind": "wrong_tool",
+          "calls": [
+            19,
+            13,
+            17,
+            11
+          ],
+          "saving": 0.025659,
+          "estimate": true,
+          "how": "Use Sarvam Prism, which picks an answer for a lower price.",
+          "test": null,
+          "try_first": true,
+          "tasks": [
+            "order check"
+          ],
+          "title": "Fixed answers ke liye Sarvam Prism use karein",
+          "text": "Is app mein chat model ka use sirf fixed answers mein se ek chunne ke liye ho raha hai. Is order check task mein Sarvam Prism use karein jo kam price mein jawab pick karta hai.",
+          "written_by": "105B"
+        }
+      ]
+    },
+    {
+      "app": "demo-shop",
+      "language": "Marathi",
+      "made": "2026-12-25T18:52:08+00:00",
+      "tips": [
+        {
+          "kind": "thinking",
+          "calls": [
+            14,
+            18,
+            12
+          ],
+          "saving": 0.052575,
+          "estimate": true,
+          "how": "Turn thinking off for this task: set reasoning_effort to \"none\".",
+          "test": {
+            "tested": 3,
+            "as_good": 2
+          },
+          "try_first": true,
+          "tasks": [
+            "order check",
+            "store info"
+          ],
+          "title": "सोप्या प्रश्नांसाठी विचार बंद करा",
+          "text": "या ॲपमध्ये ग्राहकांचे सोपे प्रश्न आल्यावर AI खूप वेळ विचार करते. तुम्ही order check आणि store info मध्ये हा विचार बंद करावा.",
+          "written_by": "105B"
+        },
+        {
+          "kind": "repeat",
+          "calls": [
+            22,
+            16,
+            21,
+            15
+          ],
+          "saving": 0.035372,
+          "estimate": false,
+          "how": "Save the first answer and use it again.",
+          "test": null,
+          "try_first": false,
+          "tasks": [
+            "order check",
+            "store info"
+          ],
+          "title": "पहिले उत्तर जतन करा आणि पुन्हा वापरा",
+          "text": "या ॲपमध्ये एकाच प्रश्नाचे उत्तर पुन्हा पुन्हा दिले जाते. तुम्ही order check आणि store info मध्ये पहिले उत्तर जतन करून पुन्हा वापरावे.",
+          "written_by": "105B"
+        },
+        {
+          "kind": "wrong_tool",
+          "calls": [
+            19,
+            13,
+            17,
+            11
+          ],
+          "saving": 0.025659,
+          "estimate": true,
+          "how": "Use Sarvam Prism, which picks an answer for a lower price.",
+          "test": null,
+          "try_first": true,
+          "tasks": [
+            "order check"
+          ],
+          "title": "ठराविक उत्तरांसाठी Sarvam Prism वापरा",
+          "text": "या ॲपमध्ये order check करण्यासाठी फक्त उत्तरांच्या यादीतून एक उत्तर निवडले जाते. तुम्ही तिथे Sarvam Prism वापरावे, जे कमी किमतीत उत्तर निवडते.",
+          "written_by": "105B"
+        }
+      ]
+    }
+  ],
   "forecast": null
 }

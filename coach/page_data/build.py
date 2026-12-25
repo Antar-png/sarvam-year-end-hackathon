@@ -90,5 +90,5 @@ def build(store, ledger, app=None, demo=False):
         "days": [{"day": day, **total(group_)} for day, group_ in sorted(days.items())],
         "apps": sorted((app_data(a, c, store.card(a)) for a, c in apps.items()), key=lambda a: -a["cost"]),
         "timeline": sorted(timeline, key=lambda row: row["time"]),
-        "waste": waste_data(findings, runs), "advice": None, "forecast": None,
+        "waste": waste_data(findings, runs), "advice": store.advice(app) or None, "forecast": None,
     }

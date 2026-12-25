@@ -20,7 +20,8 @@ its own and never needs the Sarvam key.
 | `apps[]` | One app card each, highest cost first |
 | `timeline[]` | Everything that happened, oldest first |
 | `waste` | What could have been saved, see below. `null` until the waste finder has been run |
-| `advice`, `forecast` | `null` until the engine can do them. Show "coming soon" or hide them |
+| `advice[]` | Tips to save money, see below. `null` until they have been written |
+| `forecast` | `null` until the engine can do it. Show "coming soon" or hide it |
 
 **`apps[]`:** `id`, `type`, `about`, `unsure[]`, `studied`, `confirmed`, `calls`, `cost`,
 `calls_with_unknown_cost`, and `tasks[]` (`name`, `description`, `calls`, `cost`,
@@ -44,7 +45,21 @@ its own and never needs the Sarvam key.
   `tested`, `as_good` (how many new answers were at least as good), `cost_before`,
   `cost_after`, `examples[]` (`call`, `before`, `after`, `as_good`)
 
+**`advice[]`** has one entry for each app and language: `app`, `language`, `made`, and
+`tips[]`, biggest saving first:
+
+- `title`, `text`: the tip, written by AI in that language
+- `kind` (matches `waste.kinds[].id`), `tasks[]`, `calls[]` (the calls it is about)
+- `saving`, `estimate`: what it could have saved, worked out by code
+- `how`: the exact change to make, always in English
+- `test`: `null`, or `tested` and `as_good` from a real test
+- `try_first`: `true` means show "Try it on a few requests first, and check the answers are still good"
+- `written_by`: `"105B"`, or `"code"` if the standard English text was used
+
 ## Rules for the page
+
+- Always show the `try_first` warning when it is `true`. The page must translate it itself.
+- An empty `tips` list means no waste was found.
 
 - Call `waste.saving` "possible saving". An empty `kinds` list means no waste was found.
 - `checked_calls` can be lower than `calls`. Show both, so nobody thinks everything was checked.

@@ -4,7 +4,7 @@ The cupboard every part uses. **A change here can affect every part, so run all 
 
 | File | What it holds |
 | --- | --- |
-| `logs.py` | Reads and writes `api_log`, `product_log`, `app_card` and the waste tables |
+| `logs.py` | Reads and writes `api_log`, `product_log`, `app_card`, `advice` and the waste tables |
 | `ledger.py` | Reads and writes `calls`, the spending record |
 | `reading.py` | Helpers that read saved calls and events, and hide likely secrets |
 | `prices.py` | Sarvam's prices, the cost sum and how rupees are shown |

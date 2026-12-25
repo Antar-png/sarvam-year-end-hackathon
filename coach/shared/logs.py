@@ -39,6 +39,8 @@ class LogStore:
             db.execute("CREATE TABLE IF NOT EXISTS waste "
                        "(call INTEGER, app TEXT, kind TEXT, saving TEXT, sure REAL, PRIMARY KEY (call, kind))")
             db.execute("CREATE TABLE IF NOT EXISTS waste_run (app TEXT PRIMARY KEY, summary TEXT, proof TEXT)")
+            db.execute("CREATE TABLE IF NOT EXISTS advice "
+                       "(app TEXT, language TEXT, made TEXT, tips TEXT, PRIMARY KEY (app, language))")
         os.chmod(self.path, 0o600)  # full messages are inside: only this user may read it
 
     def add_api(self, **call):
@@ -73,6 +75,7 @@ class LogStore:
                         json.dumps(card, ensure_ascii=False), json.dumps(rules)))
             # The new card may have different tasks, so calls must be matched again.
             db.execute("UPDATE api_log SET task = NULL, task_sure = NULL WHERE app = ?", (app,))
+            db.execute("DELETE FROM advice WHERE app = ?", (app,))  # it was based on the old card
             for number, time, data in db.execute(
                     "SELECT id, time, data FROM product_log WHERE app = ?", (app,)).fetchall():
                 event = json.loads(data)
@@ -108,16 +111,34 @@ class LogStore:
 
     def save_waste(self, app, findings, summary):
         """Replace everything found for this app before."""
+        rows = [(f["call"], app, f["kind"], str(f["saving"]), f["sure"]) for f in findings]
         with closing(sqlite3.connect(self.path)) as db, db:
+            old = db.execute("SELECT * FROM waste WHERE app = ?", (app,)).fetchall()
+            if sorted(old) != sorted(rows):  # advice about older findings would be wrong now
+                db.execute("DELETE FROM advice WHERE app = ?", (app,))
             db.execute("DELETE FROM waste WHERE app = ?", (app,))
-            db.executemany("INSERT INTO waste VALUES (?, ?, ?, ?, ?)",
-                           [(f["call"], app, f["kind"], str(f["saving"]), f["sure"]) for f in findings])
+            db.executemany("INSERT INTO waste VALUES (?, ?, ?, ?, ?)", rows)
             db.execute("INSERT INTO waste_run (app, summary) VALUES (?, ?) "
                        "ON CONFLICT (app) DO UPDATE SET summary = excluded.summary", (app, json.dumps(summary)))
 
     def save_waste_proof(self, app, proof):
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("UPDATE waste_run SET proof = ? WHERE app = ?", (json.dumps(proof), app))
+            db.execute("DELETE FROM advice WHERE app = ?", (app,))  # it doesn't know about this test
+
+    def save_advice(self, app, language, tips):
+        made = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("INSERT OR REPLACE INTO advice VALUES (?, ?, ?, ?)",
+                       (app, language, made, json.dumps(tips, ensure_ascii=False)))
+
+    def advice(self, app=None):
+        """All saved advice, one entry for each app and language."""
+        with closing(sqlite3.connect(self.path)) as db:
+            rows = db.execute("SELECT app, language, made, tips FROM advice WHERE ? IS NULL OR app = ? "
+                              "ORDER BY app, language", (app, app)).fetchall()
+        return [{"app": name, "language": language, "made": made, "tips": json.loads(tips)}
+                for name, language, made, tips in rows]
 
     def waste(self, app=None):
         """Findings, and what was checked for each app."""

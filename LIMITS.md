@@ -32,6 +32,8 @@ to the Fixed list with the date.
 | 26 | Checking costs about ₹0.001 to ₹0.002 per call, which is a lot next to very cheap calls | Check only a sample of similar calls |
 | 27 | Repeats must match exactly. The same question in other words isn't found | Compare meanings with Sarvam's EmbeddingGemma 2 |
 | 28 | Calls that use tools, like coding agents, are checked only for repeats and missing answers | Judge a whole task instead of one call |
+| 29 | Nobody who speaks the languages has checked the tips yet | Ask people to read them, starting with the languages used in the demo |
+| 30 | The exact change, the warning and the standard text are only in English | Add fixed translations checked by a person |
 | 18 | 105B studies a small sample, so a rare task can be missed, and a card can be wrong | The user checks the card, and can study again with `--note` |
 | 19 | Log rules need a log with one JSON event per line. Plain text lines are kept, but not understood | Let 105B suggest a pattern for plain text lines |
 | 20 | The user still has to point to the app's log file | Look in the usual places |

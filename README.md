@@ -92,7 +92,10 @@ curl http://127.0.0.1:8799/my-app/events -d '{"event": "email sent"}'   # sent b
 .venv/bin/python -m coach waste my-app --prove   # sends up to 3 requests again with thinking off
 ```
 
-7. See everything in time order: `.venv/bin/python -m coach logs`.
+7. Get a few simple tips, written by 105B in your language:
+   `.venv/bin/python -m coach advice my-app --language Hindi`
+
+8. See everything in time order: `.venv/bin/python -m coach logs`.
    Add `--full 1` to see all that was saved for API call 1.
 
 Full messages and replies are saved on your computer in `data/calls.db`. Known
@@ -107,9 +110,10 @@ See [PARTS.md](PARTS.md) for the parts of the engine and [BUILD_NOTES.md](BUILD_
 ## What it does
 
 Now: records Sarvam calls from any app you point at it, joins them with the app's
-own log, shows chat and Prism costs in rupees and finds five kinds of waste.
+own log, shows chat and Prism costs in rupees, finds five kinds of
+waste and writes simple tips to save money in 11 languages.
 
-Planned: simple advice, a prediction of next week's cost
+Planned: a prediction of next week's cost
 and reading bills from other AI services.
 
 ## Live link or demo video

@@ -10,6 +10,7 @@ note, so one can be changed without hurting the others.
 | [study](coach/study/README.md) | 105B looks at an app once and writes its app card and log rules. | `study` and `card` |
 | [tasks](coach/tasks/README.md) | Prism matches each call to one task on the app's card. | `tasks` |
 | [waste](coach/waste/README.md) | Finds calls that could have cost less, and tests a fix | `waste` |
+| [advice](coach/advice/README.md) | 105B turns the waste into a few simple tips | `advice` |
 | [timeline](coach/timeline/README.md) | Shows API calls and app activity together, in time order. | `logs` |
 | [spending](coach/spending/README.md) | Asks a recorded question, and adds up costs and exact repeats. | `ask` and `report` |
 | [page_data](coach/page_data/README.md) | Makes the one JSON file the web page reads. | `data` |
@@ -17,9 +18,9 @@ note, so one can be changed without hurting the others.
 
 ```
 recorder ─┐
-          ├─> database ─> study ─> database ─> tasks, waste ─> database ─┬─> timeline
-collector ┘                                                              ├─> spending
-                                                                         └─> page_data ─> web page
+          ├─> database ─> study ─> database ─> tasks, waste, advice ─> database ─┬─> timeline
+collector ┘                                                                      ├─> spending
+                                                                                 └─> page_data ─> web page
 ```
 
 ## Rules
