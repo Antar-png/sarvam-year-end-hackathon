@@ -24,7 +24,11 @@ to the Fixed list with the date.
 | 10 | `collect` runs when you ask, not by itself | Collect on a timer or before each report |
 | 11 | Events link to a call only through a tool ID. Other events are placed by time and session | Also match by session and time, marked as a guess |
 | 12 | We can't see if a person read or used a reply, unless the app sends an event saying so | Give apps a one-line way to report it |
-| 13 | We don't yet describe what kind of app it is or why it made a call | App cards: the user names the app, and 105B suggests a description |
+| 13 | App cards list an app's tasks, but we don't yet say which task each call was for | Ask Prism to match each call to a task on the card |
+| 18 | 105B studies a small sample, so a rare task can be missed, and a card can be wrong | The user checks the card, and can study again with `--note` |
+| 19 | Log rules need a log with one JSON event per line. Plain text lines are kept, but not understood | Let 105B suggest a pattern for plain text lines |
+| 20 | The user still has to point to the app's log file | Look in the usual places |
+| 21 | Studying an app sends the sample to Sarvam. Likely passwords and keys are hidden first, but this can't catch everything | Show the sample before sending it |
 
 ## Storage and privacy
 
@@ -37,4 +41,4 @@ to the Fixed list with the date.
 
 ## Fixed
 
-Nothing yet.
+- 25 Dec 2026: we didn't know what kind of app was making the calls. App cards now describe it (part of 13).

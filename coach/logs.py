@@ -30,6 +30,26 @@ NAMES = {
 }
 
 
+def dig(event, path):
+    """Find a field, also inside other fields: `user.name` means name inside user."""
+    if path in event:
+        return event[path]
+    for name in path.split("."):
+        event = event.get(name) if isinstance(event, dict) else None
+    return event
+
+
+def pick(event, field, rules):
+    """Use the app's own rule first, then the common names."""
+    for path in (rules.get(field), *NAMES[field]):
+        value = dig(event, path) if path else None
+        if value not in (None, "") and (field != "time" or as_time(value)):
+            if field == "time":
+                return as_time(value)
+            return value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, default=str)
+    return None
+
+
 def as_time(value):
     """Turn a product's time (text, seconds or milliseconds) into one UTC format."""
     try:
@@ -50,6 +70,8 @@ class LogStore:
             db.execute(f"CREATE TABLE IF NOT EXISTS api_log (id INTEGER PRIMARY KEY, {', '.join(API)})")
             db.execute(f"CREATE TABLE IF NOT EXISTS product_log (id INTEGER PRIMARY KEY, "
                        f"{', '.join(PRODUCT)}, UNIQUE (app, event_id))")
+            db.execute("CREATE TABLE IF NOT EXISTS app_card "
+                       "(app TEXT PRIMARY KEY, studied TEXT, confirmed INTEGER, card TEXT, rules TEXT)")
         os.chmod(self.path, 0o600)  # full messages are inside: only this user may read it
 
     def add_api(self, **call):
@@ -60,22 +82,47 @@ class LogStore:
 
     def add_product(self, app, events):
         """Save any list of events. Collecting the same event again updates it, not doubles it."""
-        rows = []
+        saved = self.card(app)
+        rules, rows = saved["rules"] if saved else {}, []
         for event in events:
             if not isinstance(event, dict):
                 event = {"message": event}
             row = {"app": app, "data": json.dumps(event, ensure_ascii=False, default=str)}
-            for field, names in NAMES.items():
-                value = next((event[n] for n in names if event.get(n) not in (None, "")), None)
-                if field != "time" and value is not None and not isinstance(value, str):
-                    value = json.dumps(value, ensure_ascii=False, default=str)
-                row[field] = value
-            row["time"] = as_time(row["time"]) or as_time(datetime.now(timezone.utc).isoformat())
+            for field in NAMES:
+                # A reader already uses our names, so the app's rules don't apply to it.
+                row[field] = pick(event, field, {} if event.get("read_by") else rules)
+            row["time"] = row["time"] or as_time(datetime.now(timezone.utc).isoformat())
             rows.append([row[c] for c in PRODUCT])
         with closing(sqlite3.connect(self.path)) as db, db:
             db.executemany(f"INSERT OR REPLACE INTO product_log ({', '.join(PRODUCT)}) "
                            f"VALUES ({', '.join('?' * len(PRODUCT))})", rows)
         return len(rows)
+
+    def save_card(self, app, card, rules):
+        """Save a new card, then read the app's saved events again with its new rules."""
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("INSERT OR REPLACE INTO app_card VALUES (?, ?, 0, ?, ?)",
+                       (app, datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                        json.dumps(card, ensure_ascii=False), json.dumps(rules)))
+            for number, time, data in db.execute(
+                    "SELECT id, time, data FROM product_log WHERE app = ?", (app,)).fetchall():
+                event = json.loads(data)
+                if not event.get("read_by"):
+                    new = {f: pick(event, f, rules) for f in ("time", "kind", "session", "link", "summary")}
+                    db.execute("UPDATE product_log SET time = ?, kind = ?, session = ?, link = ?, "
+                               "summary = ? WHERE id = ?",
+                               (new.pop("time") or time, *new.values(), number))
+
+    def confirm_card(self, app):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE app_card SET confirmed = 1 WHERE app = ?", (app,))
+
+    def card(self, app):
+        with closing(sqlite3.connect(self.path)) as db:
+            row = db.execute("SELECT studied, confirmed, card, rules FROM app_card WHERE app = ?",
+                             (app,)).fetchone()
+        return row and {"studied": row[0], "confirmed": bool(row[1]),
+                        "card": json.loads(row[2]), "rules": json.loads(row[3])}
 
     def _read(self, table, columns, app):
         with closing(sqlite3.connect(self.path)) as db:

@@ -21,6 +21,8 @@ def as_text(api_calls, events):
         reply = reply if isinstance(reply, dict) else {}
         message = ((reply.get("choices") or [{}])[0].get("message")) or reply
         tools = message.get("tool_calls") or []
+        if call["request_id"]:
+            made_by[call["request_id"]] = call["id"]
         for tool in tools:
             made_by[tool.get("id")] = call["id"]
         answer = (message.get("content") or "").strip() or ", ".join(

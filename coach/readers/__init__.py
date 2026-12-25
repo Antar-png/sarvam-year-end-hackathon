@@ -25,7 +25,7 @@ def read(source, path=None, sessions=()):
         path = Path(path or reader.DEFAULT).expanduser()
         if not path.is_file():
             raise FileNotFoundError(path)
-        return list(reader.read(path, set(sessions)))
+        return [{**event, "read_by": source} for event in reader.read(path, set(sessions))]
     return list(read_lines(Path(source).expanduser()))
 
 

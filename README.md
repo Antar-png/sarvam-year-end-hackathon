@@ -73,7 +73,16 @@ With [OpenCode](https://docs.sarvam.ai/api/integration/opencode), in `opencode.j
 curl http://127.0.0.1:8799/my-app/events -d '{"event": "email sent"}'   # sent by the app
 ```
 
-4. See everything in time order: `.venv/bin/python -m coach logs`.
+4. Let 105B study the app once. It writes a card saying what the app is and does, and
+   learns how to read its log. A small sample is sent to Sarvam for this:
+
+```bash
+.venv/bin/python -m coach study my-app
+.venv/bin/python -m coach study my-app --note "It is for teachers"   # if it got something wrong
+.venv/bin/python -m coach card my-app --confirm                      # if it is right
+```
+
+5. See everything in time order: `.venv/bin/python -m coach logs`.
    Add `--full 1` to see all that was saved for API call 1.
 
 Full messages and replies are saved on your computer in `data/calls.db`. Known

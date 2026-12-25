@@ -23,10 +23,12 @@ file whenever something is added or changed.
 | `coach/recorder.py` | Sits between an app and Sarvam, passes calls through and saves them |
 | `coach/logs.py` | Saves the API log and the product log in `data/calls.db` |
 | `coach/readers/` | One small file per product that reads that product's own log |
+| `coach/study.py` | 105B studies an app once and writes its card and log rules |
 | `coach/timeline.py` | Shows both logs together, in time order |
-| `coach/__main__.py` | The commands: `ask`, `report`, `record`, `collect`, `logs` |
+| `coach/__main__.py` | The commands: `ask`, `report`, `record`, `collect`, `logs`, `study`, `card` |
 | `tests/test_coach.py` | Free tests with a pretend Sarvam client |
 | `tests/test_recorder.py` | Free tests for the recorder with a pretend Sarvam |
+| `tests/test_study.py` | Free tests for the app study with a pretend 105B |
 | `LIMITS.md` | What doesn't work yet and how we could fix it |
 | `PLAN.md` | The idea and build order |
 | `HACKATHON.md` | Rules, points, prices and daily checklist |
@@ -59,6 +61,20 @@ not uploaded to GitHub.
   events the app sends to `/APP-NAME/events`.
 - **How they join:** a session ID and tool IDs appear on both sides. The recorder
   only accepts apps on the same computer, and never saves the API key it passes on.
+
+## How 105B studies an app
+
+1. Code picks up to 6 different calls and 12 log events, shortens them and hides
+   likely passwords and keys.
+2. `sarvam-105b` writes an **app card** (type, about, tasks, what it isn't sure of) and
+   **log rules** (which field means time, action, session, link and result).
+3. It can only choose field names that exist in the log. Code then tries each rule on
+   the saved events and drops any that don't make sense.
+4. Saved events are read again with the new rules. New events use them too, with no AI.
+5. The card stays marked as an AI guess until the user confirms it.
+
+A blank answer, or one that only repeats the app's name, is retried once. The study's
+own cost is recorded under `money-coach`.
 
 ## If something breaks
 
@@ -94,3 +110,5 @@ Only do this for a reason, and not just before submitting. Change the version in
 - 25 Dec 2026: moved to the cloud. All three checks passed there too.
 - 25 Dec 2026: built the cost tracker, repeat finder and report. Tested with three real calls.
 - 25 Dec 2026: built the recorder, both logs and the OpenCode reader. Tested with a real OpenCode task and the Sarvam Python SDK.
+- 25 Dec 2026: built app cards and log rules. Tested on OpenCode and a small demo shop chatbot with an unhelpful name and odd log fields.
+- 25 Dec 2026: the recorder now marks calls that hit the length limit, including paid calls that gave no answer.

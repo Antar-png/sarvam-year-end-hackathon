@@ -1,4 +1,4 @@
-"""Commands: ask, report, record, collect and logs. Run with --help to see them."""
+"""Commands: ask, report, record, collect, logs, study and card. Run with --help to see them."""
 import argparse
 import json
 import os
@@ -8,9 +8,9 @@ from dotenv import load_dotenv
 from sarvamai import SarvamAI
 from sarvamai.core.api_error import ApiError
 
-from . import readers, timeline
+from . import readers, study, timeline
 from .ledger import DEFAULT_PATH, Ledger
-from .logs import LogStore
+from .logs import LogStore, dig
 from .recorder import PORT, make_server
 from .report import as_text, rupees, summarise
 from .tracker import Tracker
@@ -36,6 +36,11 @@ def run_collect(args):
     except OSError as error:
         sys.exit(f"Can't read the log: {error}")
     print(f"Collected {store.add_product(app, events)} event(s) from {app}.")
+    saved = store.card(app)
+    if not saved:
+        print(f"This app hasn't been studied yet. Next: .venv/bin/python -m coach study {app}")
+    elif events and any(all(dig(e, path) in (None, "") for e in events) for path in saved["rules"].values()):
+        print(f"The log may have changed. Consider: .venv/bin/python -m coach study {app}")
 
 
 def run_logs(args):
@@ -54,7 +59,41 @@ def run_logs(args):
     print(json.dumps(call, indent=2, ensure_ascii=False, default=str))
 
 
-COMMANDS = {"record": run_record, "collect": run_collect, "logs": run_logs}
+def run_study(args):
+    store, ledger = LogStore(), Ledger()
+    before = len(ledger.calls())
+    try:
+        saved = study.study(args.app, store, Tracker(sarvam(), ledger), args.note)
+    except ValueError as error:
+        sys.exit(str(error))
+    except ApiError as error:
+        sys.exit(f"Sarvam returned an error: HTTP {error.status_code}. See BUILD_NOTES.md.")
+    print(study.as_text(args.app, saved))
+    cost = sum(call["cost"] or 0 for call in ledger.calls()[before:])
+    print(f"This study cost {rupees(cost)}.\n\n"
+          f"Is it right?  .venv/bin/python -m coach card {args.app} --confirm\n"
+          f"Not right?    .venv/bin/python -m coach study {args.app} --note \"what to fix\"")
+
+
+def run_card(args):
+    store = LogStore()
+    if not store.card(args.app):
+        sys.exit(f"'{args.app}' has no card yet. Run: .venv/bin/python -m coach study {args.app}")
+    if args.confirm:
+        store.confirm_card(args.app)
+    print(study.as_text(args.app, store.card(args.app)))
+
+
+def sarvam():
+    load_dotenv(DEFAULT_PATH.parent.parent / ".env")
+    key = os.environ.get("SARVAM_API_KEY", "").strip()
+    if not key:
+        sys.exit("SARVAM_API_KEY is empty. Add it to the .env file.")
+    return SarvamAI(api_subscription_key=key, timeout=60)
+
+
+COMMANDS = {"record": run_record, "collect": run_collect, "logs": run_logs,
+            "study": run_study, "card": run_card}
 
 
 def main():
@@ -73,6 +112,12 @@ def main():
     logs = commands.add_parser("logs", help="show API calls and app activity together")
     logs.add_argument("--app", help="only this app")
     logs.add_argument("--full", type=int, metavar="NUMBER", help="everything saved for one API call")
+    look = commands.add_parser("study", help="105B looks at an app once and writes its card")
+    look.add_argument("app")
+    look.add_argument("--note", help="tell 105B something it got wrong or can't see")
+    card = commands.add_parser("card", help="show an app's card")
+    card.add_argument("app")
+    card.add_argument("--confirm", action="store_true", help="mark the card as correct")
     args = parser.parse_args()
     if args.command in COMMANDS:
         COMMANDS[args.command](args)
@@ -83,12 +128,8 @@ def main():
         print(as_text(summarise(ledger.calls())))
         return
 
-    load_dotenv(DEFAULT_PATH.parent.parent / ".env")
-    key = os.environ.get("SARVAM_API_KEY", "").strip()
-    if not key:
-        sys.exit("SARVAM_API_KEY is empty. Add it to the .env file.")
     try:
-        response = Tracker(SarvamAI(api_subscription_key=key, timeout=60), ledger).chat(
+        response = Tracker(sarvam(), ledger).chat(
             model="sarvam-105b", label=args.label, max_tokens=800,
             messages=[{"role": "user", "content": args.question}],
         )

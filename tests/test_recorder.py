@@ -37,6 +37,9 @@ def pretend_sarvam(request):
                                          "usage": {"input_tokens": 500, "output_tokens": 0}})
     if body.get("model") == "offline":
         raise httpx.ConnectError("down")
+    if body.get("max_tokens") == 1:
+        return httpx.Response(200, json={"usage": USAGE, "choices": [
+            {"message": {"content": None}, "finish_reason": "length"}]})
     if body.get("stream"):
         return httpx.Response(200, headers={"Content-Type": "text/event-stream", "X-Request-Id": "r1"},
                               content=b"".join(pieces(body.get("cut") is None)))
@@ -87,6 +90,12 @@ class RecorderTest(unittest.TestCase):
         self.send(stream=True, cut=True)
         call = self.logs.api()[0]
         self.assertEqual((call["problem"], call["cost"]), ("reply was cut off", None))
+
+    def test_paying_for_no_answer_is_marked(self):
+        self.send(max_tokens=1)
+        call = self.logs.api()[0]
+        self.assertEqual(call["problem"], "hit the length limit before answering")
+        self.assertEqual(call["cost"], Decimal("0.015"))
 
     def test_key_is_never_saved(self):
         self.send(messages=[{"role": "user", "content": f"my key is {KEY}"}])

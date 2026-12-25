@@ -187,6 +187,11 @@ class Handler(BaseHTTPRequestHandler):
                 problem = problem or "reply was cut off"
         if (call["status"] or 0) >= 400:
             problem = problem or f"HTTP {call['status']}"
+        choice = (reply.get("choices") or [reply])[0]
+        if choice.get("finish_reason") == "length":
+            answered = (choice.get("message") or choice).get("content")
+            problem = problem or ("hit the length limit" if answered else
+                                  "hit the length limit before answering")
         model, usage = asked.get("model") or reply.get("model"), read_usage(reply)
         cost = None
         if None not in (usage["input_tokens"], usage["output_tokens"]):
