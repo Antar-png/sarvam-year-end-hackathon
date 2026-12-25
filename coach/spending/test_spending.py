@@ -5,10 +5,10 @@ from decimal import Decimal
 from pathlib import Path
 from types import SimpleNamespace as Obj
 
-from coach.ledger import Ledger
-from coach.prices import cost_in_rupees
-from coach.report import as_text, summarise
-from coach.tracker import Tracker
+from coach.shared.ledger import Ledger
+from coach.shared.prices import cost_in_rupees
+from coach.spending.report import as_text, summarise
+from coach.shared.sarvam import Tracker
 
 
 class PretendClient:

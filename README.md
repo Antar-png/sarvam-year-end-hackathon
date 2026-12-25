@@ -91,9 +91,9 @@ curl http://127.0.0.1:8799/my-app/events -d '{"event": "email sent"}'   # sent b
 Full messages and replies are saved on your computer in `data/calls.db`. Known
 limits are in [LIMITS.md](LIMITS.md).
 
-Free tests that spend no credits: `.venv/bin/python -m unittest discover tests`
+Free tests that spend no credits: `.venv/bin/python -m unittest discover -s coach -t .`
 
-See [BUILD_NOTES.md](BUILD_NOTES.md) for how it is built and how to fix problems.
+See [PARTS.md](PARTS.md) for the parts of the engine and [BUILD_NOTES.md](BUILD_NOTES.md) for how it is built and how to fix problems.
 
 ## What it does
 

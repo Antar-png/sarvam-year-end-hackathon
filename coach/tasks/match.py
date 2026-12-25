@@ -6,7 +6,7 @@ sure it is. If it isn't sure enough, the call is marked "not sure", never guesse
 import json
 from concurrent.futures import ThreadPoolExecutor
 
-from .study import describe
+from ..shared.reading import describe
 
 MODEL = "sarvam-prism"
 SURE_ENOUGH = 0.6

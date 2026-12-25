@@ -1,17 +1,15 @@
-"""Free tests for matching calls to tasks and for the web page's data."""
+"""Free tests for matching calls to tasks."""
 import json
-import sqlite3
 import tempfile
 import unittest
-from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from pathlib import Path
 from types import SimpleNamespace as Obj
 
-from coach import data, tasks
-from coach.ledger import Ledger
-from coach.logs import LogStore
-from coach.tracker import Tracker
+from coach.shared.ledger import Ledger
+from coach.shared.logs import LogStore
+from coach.shared.sarvam import Tracker
+from coach.tasks.match import match
 
 CARD = {"type": "Study app", "about": "Helps students.",
         "tasks": [{"name": "make a quiz", "description": "Writes questions"},
@@ -50,7 +48,7 @@ class TasksTest(unittest.TestCase):
                               "request": json.dumps({"messages": [{"role": "user", "content": text}]}), **more})
 
     def match(self, **more):
-        return tasks.match("homework", self.store, self.tracker, **more)
+        return match("homework", self.store, self.tracker, **more)
 
     def found(self):
         return [c["task"] for c in self.store.api()]
@@ -88,36 +86,6 @@ class TasksTest(unittest.TestCase):
         self.match()
         self.store.save_card("homework", CARD, {})
         self.assertEqual(self.found(), [None])
-
-    def test_older_database_still_opens(self):
-        self.add("quiz")
-        with sqlite3.connect(self.path) as db:
-            db.execute("ALTER TABLE api_log DROP COLUMN task")
-        with ThreadPoolExecutor(8) as pool:  # several commands opening it together
-            stores = list(pool.map(LogStore, [self.path] * 8))
-        self.assertIsNone(stores[0].api()[0]["task"])
-
-    def test_page_data_adds_up(self):
-        self.add("quiz", cost="0.10")
-        self.add("mark", cost="0.20", time="2026-12-25T19:00:00.000+00:00")  # 26 Dec in India
-        self.add("speech", cost=None)
-        self.add("bad", cost=None, status=500, problem="HTTP 500")
-        self.store.add_product("homework", [{"time": "2026-12-25T12:00:01+00:00", "kind": "saved", "link": "t1"}])
-        self.store.save_card("homework", CARD, {})
-        self.match()
-        page = data.build(self.store, self.ledger, demo=True)
-        json.dumps(page)
-        self.assertEqual(page["totals"]["cost"], 0.3)
-        self.assertEqual((page["totals"]["calls"], page["totals"]["calls_with_unknown_cost"],
-                          page["totals"]["problem_calls"]), (4, 1, 1))
-        self.assertEqual([d["day"] for d in page["days"]], ["2026-12-25", "2026-12-26"])
-        app = page["apps"][0]
-        self.assertAlmostEqual(sum(t["cost"] for t in app["tasks"]), app["cost"])
-        self.assertEqual(sum(t["calls"] for t in app["tasks"]), app["calls"])
-        self.assertAlmostEqual(page["totals"]["coach_cost"], 0.012)
-        self.assertTrue(page["demo"])
-        self.assertIsNone(data.build(self.store, self.ledger, "homework")["totals"]["coach_cost"])
-        self.assertIsNotNone([r for r in page["timeline"] if r["source"] == "app"][0]["caused_by_call"])
 
 
 if __name__ == "__main__":

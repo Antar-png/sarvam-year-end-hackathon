@@ -14,10 +14,10 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from .ledger import Ledger
-from .logs import LogStore
-from .prices import cost_in_rupees
-from .tracker import fingerprint, last_question
+from ..shared.ledger import Ledger
+from ..shared.logs import LogStore
+from ..shared.prices import cost_in_rupees
+from ..shared.sarvam import fingerprint, last_question
 
 SARVAM = "https://api.sarvam.ai"
 PORT = 8799

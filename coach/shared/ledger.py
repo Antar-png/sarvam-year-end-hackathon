@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 
-DEFAULT_PATH = Path(__file__).resolve().parent.parent / "data" / "calls.db"
+DEFAULT_PATH = Path(__file__).resolve().parents[2] / "data" / "calls.db"
 
 COLUMNS = ("time", "label", "model", "question", "fingerprint",
            "input_tokens", "cached_tokens", "output_tokens", "cost")

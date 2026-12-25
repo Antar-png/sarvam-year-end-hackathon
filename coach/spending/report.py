@@ -2,9 +2,7 @@
 from collections import defaultdict
 from decimal import Decimal
 
-
-def rupees(amount):
-    return f"₹{amount:,.2f}" if amount >= 1 or amount == 0 else f"₹{amount:.5f}"
+from ..shared.prices import rupees
 
 
 def summarise(calls):

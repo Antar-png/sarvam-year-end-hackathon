@@ -1,6 +1,5 @@
 """Free tests for the recorder: a pretend Sarvam answers, so no credits are spent."""
 import json
-import sqlite3
 import tempfile
 import threading
 import unittest
@@ -9,8 +8,7 @@ from pathlib import Path
 
 import httpx
 
-from coach import readers, timeline
-from coach.recorder import make_server
+from coach.recorder.server import make_server
 
 KEY = "pretend-key-for-tests"
 USAGE = {"prompt_tokens": 1000, "completion_tokens": 200,
@@ -127,36 +125,7 @@ class RecorderTest(unittest.TestCase):
         saved = self.logs.product("shop")
         self.assertEqual(len(saved), 3)
         self.assertEqual((saved[0]["kind"], saved[0]["time"][:10]), ("email sent", "2026-12-25"))
-        self.assertIn('"odd"', timeline.as_text([], saved))
         self.assertIn({"odd": [1, {"x": 2}]}, [json.loads(e["data"]) for e in saved])
-
-    def test_any_log_file_can_be_collected_twice_without_doubles(self):
-        file = self.folder / "app.log"
-        file.write_text('{"level":"info","msg":"started"}\nnot json\n\n')
-        for _ in range(2):
-            self.logs.add_product("shop", readers.read(str(file)))
-        self.assertEqual({e["summary"] for e in self.logs.product()}, {"started", "not json"})
-        self.assertEqual(len(self.logs.product()), 2)
-
-    def test_opencode_reader_links_to_the_call_and_skips_other_sessions(self):
-        path = self.folder / "opencode.db"
-        db = sqlite3.connect(path)
-        db.executescript("""
-            CREATE TABLE session_v2 (id, directory, title, version, idle_outcome, time_created);
-            CREATE TABLE session_message (id, session_id, type, time_created, data);
-            CREATE TABLE session_part (message_id, session_id, ordinal, type, call_id, time_created, data);
-            INSERT INTO session_v2 VALUES ('s1','/work','t','2','succeeded',1798199770000),
-                                          ('private','/home','t','2','succeeded',1798199770000);
-            INSERT INTO session_message VALUES ('m1','s1','user',1798199770500,'{"text":"do it"}');
-            INSERT INTO session_part VALUES ('m1','s1',0,'tool','call-1',1798199771000,
-                '{"name":"write","state":{"status":"completed"}}');""")
-        db.commit()
-        db.close()
-        self.send("/opencode/v2/chat/completions", stream=True, headers={"x-session-id": "s1"})
-        self.logs.add_product("opencode", readers.read("opencode", path, {"s1"}))
-        self.assertEqual({e["session"] for e in self.logs.product()}, {"s1"})
-        text = timeline.as_text(self.logs.api(), self.logs.product())
-        self.assertIn("write: completed  (from API #1)", text)
 
 
 if __name__ == "__main__":

@@ -16,25 +16,13 @@ file whenever something is added or changed.
 | `checks/check_chat.py` | Asks `sarvam-105b` one question |
 | `checks/check_speech.py` | Says a Marathi sentence with `bulbul:v4-flash`, saves `output/marathi.wav` |
 | `checks/check_transcribe.py` | Turns that audio back into text with `saaras:v4` |
-| `coach/prices.py` | Sarvam's chat prices and the cost sum |
-| `coach/tracker.py` | Sends a chat request and records its cost |
-| `coach/ledger.py` | Saves the record in `data/calls.db` |
-| `coach/report.py` | Adds up costs and finds repeats |
-| `coach/recorder.py` | Sits between an app and Sarvam, passes calls through and saves them |
-| `coach/logs.py` | Saves the API log and the product log in `data/calls.db` |
-| `coach/readers/` | One small file per product that reads that product's own log |
-| `coach/study.py` | 105B studies an app once and writes its card and log rules |
-| `coach/tasks.py` | Prism matches each call to a task on the app's card |
-| `coach/data.py` | Puts everything the web page needs into one JSON file |
-| `coach/timeline.py` | Shows both logs together, in time order |
-| `coach/__main__.py` | The commands: `ask`, `report`, `record`, `collect`, `logs`, `study`, `card`, `tasks`, `data` |
-| `tests/test_coach.py` | Free tests with a pretend Sarvam client |
-| `tests/test_recorder.py` | Free tests for the recorder with a pretend Sarvam |
-| `tests/test_study.py` | Free tests for the app study with a pretend 105B |
-| `tests/test_tasks.py` | Free tests for task matching and the page data |
-| `DATA.md` | Explains the JSON file to whoever builds the web page |
-| `demo/data.json` | Demo data to build the page with |
+| `coach/` | The engine, split into parts. [PARTS.md](PARTS.md) explains each one |
+| `coach/__main__.py` | The front door: starts the part a command needs |
+| `coach/test_parts.py` | Checks that the parts stay separate |
+| `PARTS.md` | What each part does and how to work on one alone |
 | `LIMITS.md` | What doesn't work yet and how we could fix it |
+| `DATA.md` | Explains the JSON file to whoever builds the web page |
+| `demo/` | Demo data: `data.json` for the web page, `calls.db` for trying the engine |
 | `PLAN.md` | The idea and build order |
 | `HACKATHON.md` | Rules, points, prices and daily checklist |
 | `README.md` | Setup steps for other people |
@@ -55,6 +43,15 @@ not uploaded to GitHub.
   unknown, the report says so instead of guessing.
 - **What doesn't work yet** is listed in `LIMITS.md`.
 
+## Working rules
+
+- Build only what the owner has agreed to, one step at a time. Explain simply.
+- Normal code does all the sums. AI only labels and explains.
+- Never commit to `main`. Check for secrets before each commit. Never fake commits or dates.
+- Never print or save the Sarvam key. Keep real test calls tiny, and always set model names.
+- Never submit forms, publish posts or sign up for anything for the owner.
+- Commit as `Antar-png` with the GitHub no-reply email.
+
 ## The two logs
 
 - **API log:** the recorder sees every call that passes through it, so its columns
@@ -62,7 +59,7 @@ not uploaded to GitHub.
   speed, cost and errors.
 - **Product log:** every product is different. We pull out a few common fields when
   they exist (time, kind, session, link, summary) and always keep the whole event.
-- **Three ways in** for product logs: a reader in `coach/readers/`, any log file, or
+- **Three ways in** for product logs: a reader in `coach/collector/readers/`, any log file, or
   events the app sends to `/APP-NAME/events`.
 - **How they join:** a session ID and tool IDs appear on both sides. The recorder
   only accepts apps on the same computer, and never saves the API key it passes on.
@@ -124,3 +121,4 @@ Only do this for a reason, and not just before submitting. Change the version in
 - 25 Dec 2026: built app cards and log rules. Tested on OpenCode and a small demo shop chatbot with an unhelpful name and odd log fields.
 - 25 Dec 2026: the recorder now marks calls that hit the length limit, including paid calls that gave no answer.
 - 25 Dec 2026: Prism now matches calls to tasks, and `coach data` makes the file for the web page. On the demo shop app, 6 of 6 calls were matched correctly.
+- 25 Dec 2026: split the engine into separate parts, with a test that keeps them separate. Commands and results stayed the same.

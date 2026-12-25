@@ -2,7 +2,7 @@
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
-from .logs import answer_of
+from ..shared.reading import answer_of
 
 INDIA = timezone(timedelta(hours=5, minutes=30))
 COACH = "money-coach"  # our own AI calls, always shown apart from the user's spending

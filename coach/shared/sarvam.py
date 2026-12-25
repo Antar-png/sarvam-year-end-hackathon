@@ -1,7 +1,14 @@
 """Sends a chat request to Sarvam and records what it cost."""
 import hashlib
 import json
+import os
+import sys
 
+from dotenv import load_dotenv
+from sarvamai import SarvamAI
+from sarvamai.core.api_error import ApiError
+
+from .ledger import DEFAULT_PATH, Ledger
 from .prices import cost_in_rupees
 
 
@@ -54,3 +61,25 @@ class Tracker:
             cost=None if tokens is None else cost_in_rupees(model, tokens, 0, 0),
         )
         return response
+
+
+def connect():
+    """A client for Sarvam, using the key from .env or the environment."""
+    load_dotenv(DEFAULT_PATH.parent.parent / ".env")
+    key = os.environ.get("SARVAM_API_KEY", "").strip()
+    if not key:
+        sys.exit("SARVAM_API_KEY is empty. Add it to the .env file.")
+    return SarvamAI(api_subscription_key=key, timeout=60)
+
+
+def run_and_cost(work):
+    """Do some work with Sarvam. Gives back its result and what it cost."""
+    ledger = Ledger()
+    before = len(ledger.calls())
+    try:
+        result = work(Tracker(connect(), ledger))
+    except ValueError as error:
+        sys.exit(str(error))
+    except ApiError as error:
+        sys.exit(f"Sarvam returned an error: HTTP {error.status_code}. See BUILD_NOTES.md.")
+    return result, sum(call["cost"] or 0 for call in ledger.calls()[before:])

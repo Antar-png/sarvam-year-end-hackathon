@@ -19,13 +19,14 @@ to the Fixed list with the date.
 
 | # | Limit | Possible fix |
 | --- | --- | --- |
-| 8 | Only OpenCode 2.x has its own reader. Its log format could change with an update | Add a small file in `coach/readers/` for each product |
+| 8 | Only OpenCode 2.x has its own reader. Its log format could change with an update | Add a small file in `coach/collector/readers/` for each product |
 | 9 | The product must let you change the Sarvam address. Closed products may not | Read their exported logs instead |
 | 10 | `collect` runs when you ask, not by itself | Collect on a timer or before each report |
 | 11 | Events link to a call only through a tool ID. Other events are placed by time and session | Also match by session and time, marked as a guess |
 | 12 | We can't see if a person read or used a reply, unless the app sends an event saying so | Give apps a one-line way to report it |
 | 13 | Matching a call to a task costs about ₹0.001 to ₹0.002. That is more than some tiny calls cost themselves | Match a sample of similar calls, then let code copy the answer |
 | 22 | Studying an app again can change its task names, so its calls must be matched again | Keep old tasks that still fit |
+| 23 | Prism sometimes picks a similar task. On the demo shop app it got 6 of 6 right with one card and 5 of 6 with another | Make the task descriptions on the card more distinct, and let the user correct a match |
 | 18 | 105B studies a small sample, so a rare task can be missed, and a card can be wrong | The user checks the card, and can study again with `--note` |
 | 19 | Log rules need a log with one JSON event per line. Plain text lines are kept, but not understood | Let 105B suggest a pattern for plain text lines |
 | 20 | The user still has to point to the app's log file | Look in the usual places |

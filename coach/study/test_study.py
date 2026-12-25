@@ -5,8 +5,8 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace as Obj
 
-from coach import study
-from coach.logs import LogStore
+from coach.shared.logs import LogStore
+from coach.study import study
 
 ODD_LOG = [{"wkt": 1798199770 + i, "act": act, "who": {"visit": "v7"}, "res": f"result {i}",
             "password": "hunter2"} for i, act in enumerate(["quiz_made", "answer_marked", "quiz_made"])]

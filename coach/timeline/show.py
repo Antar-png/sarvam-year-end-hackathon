@@ -1,6 +1,6 @@
 """Shows both logs together, in the order things happened."""
-from .logs import answer_of
-from .report import rupees
+from ..shared.prices import rupees
+from ..shared.reading import answer_of
 
 
 def short(text, size=90):

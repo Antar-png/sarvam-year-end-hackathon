@@ -39,3 +39,7 @@ def cost_in_rupees(model, input_tokens, cached_tokens, output_tokens):
         + cached_tokens * price_cached
         + output_tokens * price_out
     ) / MILLION
+
+
+def rupees(amount):
+    return f"₹{amount:,.2f}" if amount >= 1 or amount == 0 else f"₹{amount:.5f}"
