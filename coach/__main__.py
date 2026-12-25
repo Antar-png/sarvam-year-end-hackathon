@@ -9,6 +9,7 @@ COMMANDS = {  # command: (the part that runs it, what it does)
     "study": ("study", "105B looks at an app once and writes its card"),
     "card": ("study", "show an app's card"),
     "tasks": ("tasks", "Prism matches each call to a task on the app's card"),
+    "waste": ("waste", "find calls that could have cost less"),
     "logs": ("timeline", "show API calls and app activity together"),
     "data": ("page_data", "everything the web page needs, as JSON"),
     "ask": ("spending", "ask sarvam-105b and record the cost"),

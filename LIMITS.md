@@ -27,6 +27,11 @@ to the Fixed list with the date.
 | 13 | Matching a call to a task costs about ₹0.001 to ₹0.002. That is more than some tiny calls cost themselves | Match a sample of similar calls, then let code copy the answer |
 | 22 | Studying an app again can change its task names, so its calls must be matched again | Keep old tasks that still fit |
 | 23 | Prism sometimes picks a similar task. On the demo shop app it got 6 of 6 right with one card and 5 of 6 with another | Make the task descriptions on the card more distinct, and let the user correct a match |
+| 24 | Waste savings are partly Prism's judgement, tested only on small made-up cases | Test on more real apps, and let the user mark a finding as wrong |
+| 25 | "Turn thinking off" doesn't always give an equally good answer. In the demo test it was 2 of 3 | Always run `--prove` first, and test more requests |
+| 26 | Checking costs about ₹0.001 to ₹0.002 per call, which is a lot next to very cheap calls | Check only a sample of similar calls |
+| 27 | Repeats must match exactly. The same question in other words isn't found | Compare meanings with Sarvam's EmbeddingGemma 2 |
+| 28 | Calls that use tools, like coding agents, are checked only for repeats and missing answers | Judge a whole task instead of one call |
 | 18 | 105B studies a small sample, so a rare task can be missed, and a card can be wrong | The user checks the card, and can study again with `--note` |
 | 19 | Log rules need a log with one JSON event per line. Plain text lines are kept, but not understood | Let 105B suggest a pattern for plain text lines |
 | 20 | The user still has to point to the app's log file | Look in the usual places |

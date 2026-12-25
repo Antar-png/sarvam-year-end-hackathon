@@ -29,6 +29,7 @@ class Tracker:
     def __init__(self, client, ledger):
         self.client = client
         self.ledger = ledger
+        self.costs = []  # only what this tracker paid for
 
     def chat(self, *, model, messages, label="general", **settings):
         """Works like Sarvam's completions_v2. `label` says which app or task paid for it."""
@@ -48,18 +49,21 @@ class Tracker:
             input_tokens=tokens_in, cached_tokens=tokens_cached,
             output_tokens=tokens_out, cost=cost,
         )
+        self.costs.append(cost or 0)
         return response
 
     def decide(self, *, model, state, questions, label="general"):
         """Ask Prism a typed question and record the cost."""
         response = self.client.decisions.create(model=model, state=state, questions=questions)
         tokens = response.usage.input_tokens if response.usage else None
+        cost = None if tokens is None else cost_in_rupees(model, tokens, 0, 0)
         self.ledger.add(
             label=label, model=model, question=" ".join(str(state).split())[:80],
             fingerprint=fingerprint(model, state, questions),
             input_tokens=tokens, cached_tokens=0, output_tokens=0,
-            cost=None if tokens is None else cost_in_rupees(model, tokens, 0, 0),
+            cost=cost,
         )
+        self.costs.append(cost or 0)
         return response
 
 
@@ -74,12 +78,11 @@ def connect():
 
 def run_and_cost(work):
     """Do some work with Sarvam. Gives back its result and what it cost."""
-    ledger = Ledger()
-    before = len(ledger.calls())
+    tracker = Tracker(connect(), Ledger())
     try:
-        result = work(Tracker(connect(), ledger))
+        result = work(tracker)
     except ValueError as error:
         sys.exit(str(error))
     except ApiError as error:
         sys.exit(f"Sarvam returned an error: HTTP {error.status_code}. See BUILD_NOTES.md.")
-    return result, sum(call["cost"] or 0 for call in ledger.calls()[before:])
+    return result, sum(tracker.costs)

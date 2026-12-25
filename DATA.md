@@ -4,7 +4,7 @@ The engine writes one JSON file and the page reads it. The page does no sums of
 its own and never needs the Sarvam key.
 
 - **To design with:** `demo/data.json`. These are real Sarvam calls made by a small demo
-  shop app, so it is demo data. The page must say so when `demo` is `true`.
+  shop app that wastes money on purpose, so it is demo data. The page must say so when `demo` is `true`.
 - **For real data:** `.venv/bin/python -m coach data --save FILE`. It contains full
   messages, so never put that file on GitHub or a public link.
 
@@ -19,7 +19,8 @@ its own and never needs the Sarvam key.
 | `days[]` | `day` (Indian date), `calls`, `cost`, `calls_with_unknown_cost` |
 | `apps[]` | One app card each, highest cost first |
 | `timeline[]` | Everything that happened, oldest first |
-| `waste`, `advice`, `forecast` | `null` until the engine can do them. Show "coming soon" or hide them |
+| `waste` | What could have been saved, see below. `null` until the waste finder has been run |
+| `advice`, `forecast` | `null` until the engine can do them. Show "coming soon" or hide them |
 
 **`apps[]`:** `id`, `type`, `about`, `unsure[]`, `studied`, `confirmed`, `calls`, `cost`,
 `calls_with_unknown_cost`, and `tasks[]` (`name`, `description`, `calls`, `cost`,
@@ -28,11 +29,26 @@ its own and never needs the Sarvam key.
 **`timeline[]`** has two sorts of row. Check `source`:
 
 - `"sarvam"` (an AI call): `time`, `app`, `call`, `model`, `task`, `task_sure`, `asked`,
-  `reply`, `tools[]`, `tokens` (`in`, `reused`, `out`, `thinking`), `seconds`, `problem`, `cost`
+  `reply`, `tools[]`, `tokens` (`in`, `reused`, `out`, `thinking`), `seconds`, `problem`, `cost`,
+  `waste[]` (`kind`, `saving`, `sure` from 0 to 1; empty if no waste was found)
 - `"app"` (what the app did): `time`, `app`, `action`, `summary`, `session`, `caused_by_call`
   (matches a `call` number, or `null`)
 
+**`waste`:**
+
+- `saving`, `spent`, `percent`: possible saving out of what was spent
+- `calls`, `checked_calls`: how many calls could be checked
+- `kinds[]`, biggest saving first: `id`, `title`, `meaning`, `fix`, `calls`, `saving`,
+  `estimate` (`true` means the saving is an estimate, so say so)
+- `proofs[]`: a real test of the "turn thinking off" fix. `app`, `fix` (matches a kind's `id`),
+  `tested`, `as_good` (how many new answers were at least as good), `cost_before`,
+  `cost_after`, `examples[]` (`call`, `before`, `after`, `as_good`)
+
 ## Rules for the page
+
+- Call `waste.saving` "possible saving". An empty `kinds` list means no waste was found.
+- `checked_calls` can be lower than `calls`. Show both, so nobody thinks everything was checked.
+- Show failed tests in `proofs` too, not only the good ones.
 
 - Any field can be `null`. An app that isn't studied yet has no `type` or `about`.
 - `cost: null` means unknown. Show "cost unknown", never ₹0.

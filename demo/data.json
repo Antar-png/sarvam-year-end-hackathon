@@ -1,50 +1,58 @@
 {
   "demo": true,
-  "made_at": "2026-12-25T17:32:34+00:00",
+  "made_at": "2026-12-25T18:48:32+00:00",
   "currency": "INR",
   "before_gst": true,
   "totals": {
-    "calls": 6,
-    "cost": 0.035505,
+    "calls": 14,
+    "cost": 0.179803,
     "calls_with_unknown_cost": 0,
-    "problem_calls": 0,
-    "problem_cost": 0.0,
+    "problem_calls": 1,
+    "problem_cost": 0.001188,
     "coach_cost": null
   },
   "days": [
     {
-      "day": "2026-12-25",
-      "calls": 6,
-      "cost": 0.035505,
+      "day": "2026-12-26",
+      "calls": 14,
+      "cost": 0.179803,
       "calls_with_unknown_cost": 0
     }
   ],
   "apps": [
     {
-      "id": "app-x",
-      "type": "grocery store chat app",
-      "about": "It is a chat app for a small grocery store called Sharma General Store. It helps customers place orders and ask questions in Hinglish.",
+      "id": "demo-shop",
+      "type": "online shop assistant",
+      "about": "It helps customers of a small general store in Pune with questions and orders. It is for the store's customers.",
       "unsure": [
-        "The app may also save the order to a basket and record the amount."
+        "It does not show if the AI can do math for prices and stock.",
+        "It does not show if the AI can handle returns or complaints."
       ],
       "studied": true,
       "confirmed": false,
-      "calls": 6,
-      "cost": 0.035505,
+      "calls": 14,
+      "cost": 0.179803,
       "calls_with_unknown_cost": 0,
       "tasks": [
         {
           "name": "order check",
-          "description": "It checks if a customer message is an order using a model called sarvam-prism.",
-          "calls": 3,
-          "cost": 0.000492,
+          "description": "It checks if a customer is placing a new order or asking about an order status.",
+          "calls": 9,
+          "cost": 0.09378,
           "calls_with_unknown_cost": 0
         },
         {
-          "name": "answer question",
-          "description": "It uses another model to reply to customer questions in short Hinglish lines.",
+          "name": "store info",
+          "description": "It gives the store hours and tells the story of the store in a warm way.",
           "calls": 3,
-          "cost": 0.035013,
+          "cost": 0.060826,
+          "calls_with_unknown_cost": 0
+        },
+        {
+          "name": "not sure",
+          "description": null,
+          "calls": 2,
+          "cost": 0.025197,
           "calls_with_unknown_cost": 0
         }
       ]
@@ -53,222 +61,640 @@
   "timeline": [
     {
       "source": "app",
-      "time": "2026-12-25T12:33:37.585+00:00",
-      "app": "app-x",
-      "action": "msg_in",
-      "summary": "2 kilo atta aur 1 litre doodh bhej do",
-      "session": "v1",
-      "caused_by_call": null
-    },
-    {
-      "source": "sarvam",
-      "time": "2026-12-25T12:33:37.611+00:00",
-      "app": "app-x",
-      "call": 5,
-      "model": "sarvam-prism",
-      "task": "order check",
-      "task_sure": 0.9712437391281128,
-      "asked": "2 kilo atta aur 1 litre doodh bhej do",
-      "reply": "{\"order\": {\"type\": \"noul\", \"noul\": 0.9532377123832703}}",
-      "tools": [],
-      "tokens": {
-        "in": 44,
-        "reused": 0,
-        "out": 0,
-        "thinking": null
-      },
-      "seconds": 0.994,
-      "problem": null,
-      "cost": 0.000176
-    },
-    {
-      "source": "app",
-      "time": "2026-12-25T12:33:38.610+00:00",
-      "app": "app-x",
-      "action": "sorted",
-      "summary": "order",
-      "session": "v1",
-      "caused_by_call": null
-    },
-    {
-      "source": "sarvam",
-      "time": "2026-12-25T12:33:38.620+00:00",
-      "app": "app-x",
-      "call": 6,
-      "model": "sarvam-105b",
-      "task": "answer question",
-      "task_sure": 0.9455212950706482,
-      "asked": "2 kilo atta aur 1 litre doodh bhej do",
-      "reply": "Ji, 2 kilo atta aur 1 litre doodh Sharma General Store se dispatch ho chuka hai.",
-      "tools": [],
-      "tokens": {
-        "in": 42,
-        "reused": 32,
-        "out": 360,
-        "thinking": 335
-      },
-      "seconds": 1.398,
-      "problem": null,
-      "cost": 0.009108
-    },
-    {
-      "source": "app",
-      "time": "2026-12-25T12:33:40.022+00:00",
-      "app": "app-x",
-      "action": "wa_sent",
-      "summary": "Ji, 2 kilo atta aur 1 litre doodh Sharma General Store se dispatch ho chuka hai.",
-      "session": "v1",
-      "caused_by_call": null
-    },
-    {
-      "source": "app",
-      "time": "2026-12-25T12:33:40.022+00:00",
-      "app": "app-x",
-      "action": "basket_saved",
-      "summary": "2 items",
-      "session": "v1",
-      "caused_by_call": null
-    },
-    {
-      "source": "app",
-      "time": "2026-12-25T12:33:40.022+00:00",
-      "app": "app-x",
+      "time": "2026-12-25T18:47:06.875+00:00",
+      "app": "demo-shop",
       "action": "msg_in",
       "summary": "Dukaan kitne baje band hoti hai?",
-      "session": "v2",
+      "session": "c1",
       "caused_by_call": null
     },
     {
       "source": "sarvam",
-      "time": "2026-12-25T12:33:40.033+00:00",
-      "app": "app-x",
-      "call": 7,
-      "model": "sarvam-prism",
+      "time": "2026-12-25T18:47:06.937+00:00",
+      "app": "demo-shop",
+      "call": 11,
+      "model": "sarvam-105b",
       "task": "order check",
-      "task_sure": 0.9741795063018799,
+      "task_sure": 0.9558282494544983,
       "asked": "Dukaan kitne baje band hoti hai?",
-      "reply": "{\"order\": {\"type\": \"noul\", \"noul\": 0.04260503500699997}}",
+      "reply": "no",
+      "tools": [],
+      "tokens": {
+        "in": 39,
+        "reused": 32,
+        "out": 162,
+        "thinking": 158
+      },
+      "seconds": 1.381,
+      "problem": null,
+      "waste": [
+        {
+          "kind": "wrong_tool",
+          "saving": 0.003972,
+          "sure": 0.974
+        }
+      ],
+      "cost": 0.004128
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T18:47:08.323+00:00",
+      "app": "demo-shop",
+      "action": "sorted",
+      "summary": "no",
+      "session": "c1",
+      "caused_by_call": null
+    },
+    {
+      "source": "sarvam",
+      "time": "2026-12-25T18:47:08.357+00:00",
+      "app": "demo-shop",
+      "call": 12,
+      "model": "sarvam-105b",
+      "task": "store info",
+      "task_sure": 0.9054427146911621,
+      "asked": "Dukaan kitne baje band hoti hai?",
+      "reply": "दुकान रोज़ रात 9 बजे बंद होती है।",
+      "tools": [],
+      "tokens": {
+        "in": 54,
+        "reused": 32,
+        "out": 492,
+        "thinking": 477
+      },
+      "seconds": 1.209,
+      "problem": null,
+      "waste": [
+        {
+          "kind": "thinking",
+          "saving": 0.011925,
+          "sure": 0.963
+        }
+      ],
+      "cost": 0.012528
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T18:47:09.571+00:00",
+      "app": "demo-shop",
+      "action": "wa_sent",
+      "summary": "दुकान रोज़ रात 9 बजे बंद होती है।",
+      "session": "c1",
+      "caused_by_call": null
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T18:47:09.585+00:00",
+      "app": "demo-shop",
+      "action": "msg_in",
+      "summary": "2 kilo atta aur 1 litre doodh bhej do",
+      "session": "c2",
+      "caused_by_call": null
+    },
+    {
+      "source": "sarvam",
+      "time": "2026-12-25T18:47:09.613+00:00",
+      "app": "demo-shop",
+      "call": 13,
+      "model": "sarvam-105b",
+      "task": "order check",
+      "task_sure": 0.973168134689331,
+      "asked": "2 kilo atta aur 1 litre doodh bhej do",
+      "reply": "yes",
       "tools": [],
       "tokens": {
         "in": 41,
-        "reused": 0,
-        "out": 0,
-        "thinking": null
+        "reused": 32,
+        "out": 213,
+        "thinking": 209
       },
-      "seconds": 0.353,
+      "seconds": 0.822,
       "problem": null,
-      "cost": 0.000164
+      "waste": [
+        {
+          "kind": "wrong_tool",
+          "saving": 0.005259,
+          "sure": 0.971
+        }
+      ],
+      "cost": 0.005423
     },
     {
       "source": "app",
-      "time": "2026-12-25T12:33:40.390+00:00",
-      "app": "app-x",
+      "time": "2026-12-25T18:47:10.439+00:00",
+      "app": "demo-shop",
       "action": "sorted",
-      "summary": "question",
-      "session": "v2",
+      "summary": "yes",
+      "session": "c2",
       "caused_by_call": null
     },
     {
       "source": "sarvam",
-      "time": "2026-12-25T12:33:40.400+00:00",
-      "app": "app-x",
-      "call": 8,
+      "time": "2026-12-25T18:47:10.477+00:00",
+      "app": "demo-shop",
+      "call": 14,
       "model": "sarvam-105b",
-      "task": "answer question",
-      "task_sure": 0.9697317481040955,
-      "asked": "Dukaan kitne baje band hoti hai?",
-      "reply": "Sharma General Store raat 9 baje band ho jaati hai.",
+      "task": "order check",
+      "task_sure": 0.9535627961158752,
+      "asked": "2 kilo atta aur 1 litre doodh bhej do",
+      "reply": "2 kilo atta aur 1 litre doodh ka order le liya gaya hai, hum 8 baje se 9 baje tak bhej denge.",
       "tools": [],
       "tokens": {
-        "in": 40,
-        "reused": 0,
-        "out": 414,
-        "thinking": 397
+        "in": 56,
+        "reused": 32,
+        "out": 890,
+        "thinking": 854
       },
-      "seconds": 1.522,
+      "seconds": 1.936,
       "problem": null,
-      "cost": 0.01075
+      "waste": [
+        {
+          "kind": "thinking",
+          "saving": 0.02135,
+          "sure": 0.961
+        }
+      ],
+      "cost": 0.022498
     },
     {
       "source": "app",
-      "time": "2026-12-25T12:33:41.927+00:00",
-      "app": "app-x",
+      "time": "2026-12-25T18:47:12.419+00:00",
+      "app": "demo-shop",
       "action": "wa_sent",
-      "summary": "Sharma General Store raat 9 baje band ho jaati hai.",
-      "session": "v2",
+      "summary": "2 kilo atta aur 1 litre doodh ka order le liya gaya hai, hum 8 baje se 9 baje tak bhej denge.",
+      "session": "c2",
       "caused_by_call": null
     },
     {
       "source": "app",
-      "time": "2026-12-25T12:33:41.927+00:00",
-      "app": "app-x",
+      "time": "2026-12-25T18:47:12.434+00:00",
+      "app": "demo-shop",
+      "action": "msg_in",
+      "summary": "Dukaan kitne baje band hoti hai?",
+      "session": "c3",
+      "caused_by_call": null
+    },
+    {
+      "source": "sarvam",
+      "time": "2026-12-25T18:47:12.461+00:00",
+      "app": "demo-shop",
+      "call": 15,
+      "model": "sarvam-105b",
+      "task": "order check",
+      "task_sure": 0.9558282494544983,
+      "asked": "Dukaan kitne baje band hoti hai?",
+      "reply": "no",
+      "tools": [],
+      "tokens": {
+        "in": 39,
+        "reused": 32,
+        "out": 150,
+        "thinking": 146
+      },
+      "seconds": 0.67,
+      "problem": null,
+      "waste": [
+        {
+          "kind": "repeat",
+          "saving": 0.003828,
+          "sure": 0.971
+        }
+      ],
+      "cost": 0.003828
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T18:47:13.136+00:00",
+      "app": "demo-shop",
+      "action": "sorted",
+      "summary": "no",
+      "session": "c3",
+      "caused_by_call": null
+    },
+    {
+      "source": "sarvam",
+      "time": "2026-12-25T18:47:13.174+00:00",
+      "app": "demo-shop",
+      "call": 16,
+      "model": "sarvam-105b",
+      "task": "store info",
+      "task_sure": 0.9054427146911621,
+      "asked": "Dukaan kitne baje band hoti hai?",
+      "reply": "Dukaan raat 9 baje band hoti hai.",
+      "tools": [],
+      "tokens": {
+        "in": 54,
+        "reused": 32,
+        "out": 414,
+        "thinking": 400
+      },
+      "seconds": 1.304,
+      "problem": null,
+      "waste": [
+        {
+          "kind": "repeat",
+          "saving": 0.010578,
+          "sure": 0.971
+        }
+      ],
+      "cost": 0.010578
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T18:47:14.482+00:00",
+      "app": "demo-shop",
+      "action": "wa_sent",
+      "summary": "Dukaan raat 9 baje band hoti hai.",
+      "session": "c3",
+      "caused_by_call": null
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T18:47:14.503+00:00",
+      "app": "demo-shop",
       "action": "msg_in",
       "summary": "Mera order abhi tak nahi aaya",
-      "session": "v3",
+      "session": "c4",
       "caused_by_call": null
     },
     {
       "source": "sarvam",
-      "time": "2026-12-25T12:33:41.937+00:00",
-      "app": "app-x",
-      "call": 9,
-      "model": "sarvam-prism",
-      "task": "order check",
-      "task_sure": 0.9772815108299255,
-      "asked": "Mera order abhi tak nahi aaya",
-      "reply": "{\"order\": {\"type\": \"noul\", \"noul\": 0.03172546625137329}}",
-      "tools": [],
-      "tokens": {
-        "in": 38,
-        "reused": 0,
-        "out": 0,
-        "thinking": null
-      },
-      "seconds": 0.352,
-      "problem": null,
-      "cost": 0.000152
-    },
-    {
-      "source": "app",
-      "time": "2026-12-25T12:33:42.294+00:00",
-      "app": "app-x",
-      "action": "sorted",
-      "summary": "question",
-      "session": "v3",
-      "caused_by_call": null
-    },
-    {
-      "source": "sarvam",
-      "time": "2026-12-25T12:33:42.319+00:00",
-      "app": "app-x",
-      "call": 10,
+      "time": "2026-12-25T18:47:14.535+00:00",
+      "app": "demo-shop",
+      "call": 17,
       "model": "sarvam-105b",
-      "task": "answer question",
-      "task_sure": 0.9631588459014893,
+      "task": "order check",
+      "task_sure": 0.9743922352790833,
       "asked": "Mera order abhi tak nahi aaya",
-      "reply": "Sharma General Store ki taraf se maafi, aapka order jald aap tak pahunchega.",
+      "reply": "no",
       "tools": [],
       "tokens": {
-        "in": 38,
-        "reused": 0,
-        "out": 591,
-        "thinking": 567
+        "in": 37,
+        "reused": 32,
+        "out": 167,
+        "thinking": 163
       },
-      "seconds": 2.939,
+      "seconds": 0.706,
       "problem": null,
-      "cost": 0.015155
+      "waste": [
+        {
+          "kind": "wrong_tool",
+          "saving": 0.004085,
+          "sure": 0.971
+        }
+      ],
+      "cost": 0.004233
     },
     {
       "source": "app",
-      "time": "2026-12-25T12:33:45.264+00:00",
-      "app": "app-x",
+      "time": "2026-12-25T18:47:15.246+00:00",
+      "app": "demo-shop",
+      "action": "sorted",
+      "summary": "no",
+      "session": "c4",
+      "caused_by_call": null
+    },
+    {
+      "source": "sarvam",
+      "time": "2026-12-25T18:47:15.284+00:00",
+      "app": "demo-shop",
+      "call": 18,
+      "model": "sarvam-105b",
+      "task": "order check",
+      "task_sure": 0.9708993434906006,
+      "asked": "Mera order abhi tak nahi aaya",
+      "reply": "Kripya apna order number batayein taaki hum status check kar sakein.",
+      "tools": [],
+      "tokens": {
+        "in": 52,
+        "reused": 32,
+        "out": 793,
+        "thinking": 772
+      },
+      "seconds": 2.188,
+      "problem": null,
+      "waste": [
+        {
+          "kind": "thinking",
+          "saving": 0.0193,
+          "sure": 0.953
+        }
+      ],
+      "cost": 0.020033
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T18:47:17.477+00:00",
+      "app": "demo-shop",
       "action": "wa_sent",
-      "summary": "Sharma General Store ki taraf se maafi, aapka order jald aap tak pahunchega.",
-      "session": "v3",
+      "summary": "Kripya apna order number batayein taaki hum status check kar sakein.",
+      "session": "c4",
+      "caused_by_call": null
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T18:47:17.497+00:00",
+      "app": "demo-shop",
+      "action": "msg_in",
+      "summary": "I have 500 rupees. Rice is 62 a kilo, dal 148 and oil 171 a litre. Can I buy 2 kilo rice, 1 kilo dal and 1 litre oil, and what is left?",
+      "session": "c5",
+      "caused_by_call": null
+    },
+    {
+      "source": "sarvam",
+      "time": "2026-12-25T18:47:17.522+00:00",
+      "app": "demo-shop",
+      "call": 19,
+      "model": "sarvam-105b",
+      "task": "order check",
+      "task_sure": 0.9707772731781006,
+      "asked": "I have 500 rupees. Rice is 62 a kilo, dal 148 and oil 171 a litre. Can I buy 2 kilo rice, 1 kilo dal and 1 litre oil, and what is left?",
+      "reply": "no",
+      "tools": [],
+      "tokens": {
+        "in": 82,
+        "reused": 64,
+        "out": 499,
+        "thinking": 495
+      },
+      "seconds": 1.359,
+      "problem": null,
+      "waste": [
+        {
+          "kind": "wrong_tool",
+          "saving": 0.012343,
+          "sure": 0.971
+        }
+      ],
+      "cost": 0.012671
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T18:47:18.886+00:00",
+      "app": "demo-shop",
+      "action": "sorted",
+      "summary": "no",
+      "session": "c5",
+      "caused_by_call": null
+    },
+    {
+      "source": "sarvam",
+      "time": "2026-12-25T18:47:18.920+00:00",
+      "app": "demo-shop",
+      "call": 20,
+      "model": "sarvam-105b",
+      "task": "not sure",
+      "task_sure": 0.587600827217102,
+      "asked": "I have 500 rupees. Rice is 62 a kilo, dal 148 and oil 171 a litre. Can I buy 2 kilo rice, 1 kilo dal and 1 litre oil, and what is left?",
+      "reply": "Yes, the total is ₹443 and you will have ₹57 left.",
+      "tools": [],
+      "tokens": {
+        "in": 97,
+        "reused": 96,
+        "out": 959,
+        "thinking": 938
+      },
+      "seconds": 2.134,
+      "problem": null,
+      "waste": [],
+      "cost": 0.024009
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T18:47:21.059+00:00",
+      "app": "demo-shop",
+      "action": "wa_sent",
+      "summary": "Yes, the total is ₹443 and you will have ₹57 left.",
+      "session": "c5",
+      "caused_by_call": null
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T18:47:21.080+00:00",
+      "app": "demo-shop",
+      "action": "msg_in",
+      "summary": "Mera order abhi tak nahi aaya",
+      "session": "c6",
+      "caused_by_call": null
+    },
+    {
+      "source": "sarvam",
+      "time": "2026-12-25T18:47:21.119+00:00",
+      "app": "demo-shop",
+      "call": 21,
+      "model": "sarvam-105b",
+      "task": "order check",
+      "task_sure": 0.9743922352790833,
+      "asked": "Mera order abhi tak nahi aaya",
+      "reply": "no",
+      "tools": [],
+      "tokens": {
+        "in": 37,
+        "reused": 32,
+        "out": 157,
+        "thinking": 153
+      },
+      "seconds": 0.667,
+      "problem": null,
+      "waste": [
+        {
+          "kind": "repeat",
+          "saving": 0.003983,
+          "sure": 0.97
+        }
+      ],
+      "cost": 0.003983
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T18:47:21.791+00:00",
+      "app": "demo-shop",
+      "action": "sorted",
+      "summary": "no",
+      "session": "c6",
+      "caused_by_call": null
+    },
+    {
+      "source": "sarvam",
+      "time": "2026-12-25T18:47:21.851+00:00",
+      "app": "demo-shop",
+      "call": 22,
+      "model": "sarvam-105b",
+      "task": "order check",
+      "task_sure": 0.9708993434906006,
+      "asked": "Mera order abhi tak nahi aaya",
+      "reply": "कriपया ऑर्डर नंबर बताएँ, हम चेक करके बताएँगे।",
+      "tools": [],
+      "tokens": {
+        "in": 52,
+        "reused": 32,
+        "out": 671,
+        "thinking": 652
+      },
+      "seconds": 1.689,
+      "problem": null,
+      "waste": [
+        {
+          "kind": "repeat",
+          "saving": 0.016983,
+          "sure": 0.961
+        }
+      ],
+      "cost": 0.016983
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T18:47:23.546+00:00",
+      "app": "demo-shop",
+      "action": "wa_sent",
+      "summary": "कriपया ऑर्डर नंबर बताएँ, हम चेक करके बताएँगे।",
+      "session": "c6",
+      "caused_by_call": null
+    },
+    {
+      "source": "sarvam",
+      "time": "2026-12-25T18:47:23.579+00:00",
+      "app": "demo-shop",
+      "call": 23,
+      "model": "sarvam-105b",
+      "task": "store info",
+      "task_sure": 0.9556289911270142,
+      "asked": "Are you open on Sunday?",
+      "reply": "Oh, what a lovely question to brighten my morning! Yes, my dear friend, Sharma General Store is absolutely open on Sunday, just like every other day of the week, welcoming you from 8 am all the way to 9 pm without a single break. Our little haven in Pune has been woven into the fabric of this neighborhood since 1985, when Mr. Sharma first rolled out his humble cart near the old temple with just a few sacks of rice and a heartfelt dream to bring families together through good food, honest prices,",
+      "tools": [],
+      "tokens": {
+        "in": 67,
+        "reused": 0,
+        "out": 1482,
+        "thinking": 1052
+      },
+      "seconds": 3.931,
+      "problem": null,
+      "waste": [],
+      "cost": 0.03772
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T18:47:27.515+00:00",
+      "app": "demo-shop",
+      "action": "wa_sent",
+      "summary": "Oh, what a lovely question to brighten my morning! Yes, my dear friend, Sharma General Store is absolutely open on Sunday, just like every other day of the week, welcoming you from 8 am all the way to 9 pm without a single break. Our little haven in Pune has been woven into the fabric of this neighborhood since 1985, when Mr. Sharma first rolled out his humble cart near the old temple with just a few sacks of rice and a heartfelt dream to bring families together through good food, honest prices,",
+      "session": "c7",
+      "caused_by_call": null
+    },
+    {
+      "source": "sarvam",
+      "time": "2026-12-25T18:47:27.547+00:00",
+      "app": "demo-shop",
+      "call": 24,
+      "model": "sarvam-105b",
+      "task": "not sure",
+      "task_sure": 0.42927420139312744,
+      "asked": "Which is better for rotis, atta or maida?",
+      "reply": "",
+      "tools": [],
+      "tokens": {
+        "in": 50,
+        "reused": 32,
+        "out": 40,
+        "thinking": 39
+      },
+      "seconds": 0.486,
+      "problem": "hit the length limit before answering",
+      "waste": [
+        {
+          "kind": "no_answer",
+          "saving": 0.001188,
+          "sure": 1.0
+        }
+      ],
+      "cost": 0.001188
+    },
+    {
+      "source": "app",
+      "time": "2026-12-25T18:47:28.038+00:00",
+      "app": "demo-shop",
+      "action": "wa_sent",
+      "summary": "",
+      "session": "c8",
       "caused_by_call": null
     }
   ],
-  "waste": null,
+  "waste": {
+    "saving": 0.114794,
+    "spent": 0.179803,
+    "percent": 64,
+    "checked_calls": 14,
+    "calls": 14,
+    "kinds": [
+      {
+        "id": "thinking",
+        "title": "Too much thinking",
+        "meaning": "The AI did a lot of hidden thinking for an easy request.",
+        "fix": "Turn thinking off for this task: set reasoning_effort to \"none\".",
+        "estimate": true,
+        "calls": 3,
+        "saving": 0.052575
+      },
+      {
+        "id": "repeat",
+        "title": "Repeat",
+        "meaning": "The same request was paid for again, and a saved answer would have been fine.",
+        "fix": "Save the first answer and use it again.",
+        "estimate": false,
+        "calls": 4,
+        "saving": 0.035372
+      },
+      {
+        "id": "wrong_tool",
+        "title": "Wrong tool",
+        "meaning": "A chat model was used just to pick from a fixed set of answers.",
+        "fix": "Use Sarvam Prism, which picks an answer for a lower price.",
+        "estimate": true,
+        "calls": 4,
+        "saving": 0.025659
+      },
+      {
+        "id": "no_answer",
+        "title": "Paid for no answer",
+        "meaning": "The AI used up its limit on thinking and never answered.",
+        "fix": "Turn thinking off, or allow a longer reply.",
+        "estimate": false,
+        "calls": 1,
+        "saving": 0.001188
+      }
+    ],
+    "proofs": [
+      {
+        "app": "demo-shop",
+        "fix": "thinking",
+        "tested": 3,
+        "as_good": 2,
+        "cost_before": 0.055995,
+        "cost_after": 0.00374,
+        "examples": [
+          {
+            "call": 12,
+            "before": "दुकान रोज़ रात 9 बजे बंद होती है।",
+            "after": "Dukaan raat 9 baje band hoti hai.",
+            "as_good": true
+          },
+          {
+            "call": 14,
+            "before": "2 kilo atta aur 1 litre doodh ka order le liya gaya hai, hum 8 baje se 9 baje tak bhej denge.",
+            "after": "Sharma General Store se 2 kilo atta aur 1 litre doodh ka order book ho gaya hai, aap 8 am se 9 pm ke beech kabhi bhi aakar le sakte hain.",
+            "as_good": false
+          },
+          {
+            "call": 18,
+            "before": "Kripya apna order number batayein taaki hum status check kar sakein.",
+            "after": "Order ke liye khed hai, kripya apna order number batayein taaki hum ise turant check kar sakein.",
+            "as_good": true
+          }
+        ]
+      }
+    ]
+  },
   "advice": null,
   "forecast": null
 }

@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
 from ..shared.reading import answer_of
+from ..shared.waste_kinds import KINDS
 
 INDIA = timezone(timedelta(hours=5, minutes=30))
 COACH = "money-coach"  # our own AI calls, always shown apart from the user's spending
@@ -32,9 +33,30 @@ def app_data(app, calls, saved):
             "tasks": [{"name": n, "description": about.get(n), **total(by_task.get(n, []))} for n in names]}
 
 
+def waste_data(findings, runs):
+    """None until the waste finder has been run."""
+    if not runs:
+        return None
+    kinds = []
+    for kind, about in KINDS.items():
+        found = [f for f in findings if f["kind"] == kind]
+        if found:
+            kinds.append({"id": kind, "title": about["title"], "meaning": about["meaning"], "fix": about["fix"],
+                          "estimate": not about["exact"], "calls": len(found),
+                          "saving": float(sum(f["saving"] for f in found))})
+    saving = float(sum((f["saving"] for f in findings), Decimal(0)))
+    spent = sum(run["spent"] for run in runs.values())
+    return {"saving": saving, "spent": spent, "percent": round(saving / spent * 100) if spent else 0,
+            "checked_calls": sum(run["checked"] for run in runs.values()),
+            "calls": sum(run["calls"] for run in runs.values()),
+            "kinds": sorted(kinds, key=lambda k: -k["saving"]),
+            "proofs": [{"app": app, **run["proof"]} for app, run in runs.items() if run["proof"]]}
+
+
 def build(store, ledger, app=None, demo=False):
     calls, events = store.api(app), store.product(app)
     made_by, timeline = {}, []
+    findings, runs = store.waste(app)
     for call in calls:
         answer = answer_of(call)
         for link in (call["request_id"], *(t["id"] for t in answer["tools"])):
@@ -47,6 +69,8 @@ def build(store, ledger, app=None, demo=False):
             "tokens": {"in": call["input_tokens"], "reused": call["cached_tokens"],
                        "out": call["output_tokens"], "thinking": call["thinking_tokens"]},
             "seconds": call["total_seconds"], "problem": call["problem"],
+            "waste": [{"kind": f["kind"], "saving": float(f["saving"]), "sure": f["sure"]}
+                      for f in findings if f["call"] == call["id"]],
             "cost": None if call["cost"] is None else float(call["cost"])})
     for event in events:
         timeline.append({"source": "app", "time": event["time"], "app": event["app"],
@@ -66,5 +90,5 @@ def build(store, ledger, app=None, demo=False):
         "days": [{"day": day, **total(group_)} for day, group_ in sorted(days.items())],
         "apps": sorted((app_data(a, c, store.card(a)) for a, c in apps.items()), key=lambda a: -a["cost"]),
         "timeline": sorted(timeline, key=lambda row: row["time"]),
-        "waste": None, "advice": None, "forecast": None,
+        "waste": waste_data(findings, runs), "advice": None, "forecast": None,
     }

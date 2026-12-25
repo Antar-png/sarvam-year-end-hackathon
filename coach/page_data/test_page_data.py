@@ -2,6 +2,7 @@
 import json
 import tempfile
 import unittest
+from decimal import Decimal
 from pathlib import Path
 
 from coach.page_data.build import build
@@ -36,7 +37,13 @@ class PageDataTest(unittest.TestCase):
         self.store.set_tasks({1: ("make a quiz", 0.9), 2: ("mark an answer", 0.9)})
         self.ledger.add(label="money-coach", model="sarvam-prism", question="", fingerprint="",
                         input_tokens=3000, cached_tokens=0, output_tokens=0, cost="0.012")
+        self.assertIsNone(build(self.store, self.ledger)["waste"])
+        self.store.save_waste("homework", [{"call": 1, "kind": "repeat", "saving": Decimal("0.10"), "sure": 1}],
+                              {"calls": 4, "checked": 3, "left": 0, "spent": 0.3})
         page = build(self.store, self.ledger, demo=True)
+        self.assertEqual((page["waste"]["saving"], page["waste"]["percent"]), (0.1, 33))
+        self.assertEqual(page["waste"]["kinds"][0]["title"], "Repeat")
+        self.assertEqual([r["waste"][0]["kind"] for r in page["timeline"] if r.get("waste")], ["repeat"])
         json.dumps(page)
         self.assertEqual(page["totals"]["cost"], 0.3)
         self.assertEqual((page["totals"]["calls"], page["totals"]["calls_with_unknown_cost"],

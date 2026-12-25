@@ -22,7 +22,7 @@ file whenever something is added or changed.
 | `PARTS.md` | What each part does and how to work on one alone |
 | `LIMITS.md` | What doesn't work yet and how we could fix it |
 | `DATA.md` | Explains the JSON file to whoever builds the web page |
-| `demo/` | Demo data: `data.json` for the web page, `calls.db` for trying the engine |
+| `demo/` | Demo data: `data.json` for the web page, `calls.db` for trying the engine, `shop_app.py` made them |
 | `PLAN.md` | The idea and build order |
 | `HACKATHON.md` | Rules, points, prices and daily checklist |
 | `README.md` | Setup steps for other people |
@@ -122,3 +122,5 @@ Only do this for a reason, and not just before submitting. Change the version in
 - 25 Dec 2026: the recorder now marks calls that hit the length limit, including paid calls that gave no answer.
 - 25 Dec 2026: Prism now matches calls to tasks, and `coach data` makes the file for the web page. On the demo shop app, 6 of 6 calls were matched correctly.
 - 25 Dec 2026: split the engine into separate parts, with a test that keeps them separate. Commands and results stayed the same.
+- 25 Dec 2026: built the waste finder. Each question for Prism was first tried on 10 to 26 made-up cases with known answers. The first "is it easy?" question got 3 of 16 wrong, so it was reworded. The new one got all 24 right.
+- 25 Dec 2026: fixed a command's cost including other commands that ran at the same time.

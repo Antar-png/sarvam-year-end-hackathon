@@ -34,6 +34,11 @@ class LogStore:
                        f"{', '.join(PRODUCT)}, UNIQUE (app, event_id))")
             db.execute("CREATE TABLE IF NOT EXISTS app_card "
                        "(app TEXT PRIMARY KEY, studied TEXT, confirmed INTEGER, card TEXT, rules TEXT)")
+            # waste_check keeps what Prism said about a call. waste holds the final findings.
+            db.execute("CREATE TABLE IF NOT EXISTS waste_check (call INTEGER PRIMARY KEY, answers TEXT)")
+            db.execute("CREATE TABLE IF NOT EXISTS waste "
+                       "(call INTEGER, app TEXT, kind TEXT, saving TEXT, sure REAL, PRIMARY KEY (call, kind))")
+            db.execute("CREATE TABLE IF NOT EXISTS waste_run (app TEXT PRIMARY KEY, summary TEXT, proof TEXT)")
         os.chmod(self.path, 0o600)  # full messages are inside: only this user may read it
 
     def add_api(self, **call):
@@ -92,6 +97,38 @@ class LogStore:
                              (app,)).fetchone()
         return row and {"studied": row[0], "confirmed": bool(row[1]),
                         "card": json.loads(row[2]), "rules": json.loads(row[3])}
+
+    def waste_checks(self):
+        with closing(sqlite3.connect(self.path)) as db:
+            return {call: json.loads(answers) for call, answers in db.execute("SELECT * FROM waste_check")}
+
+    def save_waste_check(self, call, answers):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("INSERT OR REPLACE INTO waste_check VALUES (?, ?)", (call, json.dumps(answers)))
+
+    def save_waste(self, app, findings, summary):
+        """Replace everything found for this app before."""
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("DELETE FROM waste WHERE app = ?", (app,))
+            db.executemany("INSERT INTO waste VALUES (?, ?, ?, ?, ?)",
+                           [(f["call"], app, f["kind"], str(f["saving"]), f["sure"]) for f in findings])
+            db.execute("INSERT INTO waste_run (app, summary) VALUES (?, ?) "
+                       "ON CONFLICT (app) DO UPDATE SET summary = excluded.summary", (app, json.dumps(summary)))
+
+    def save_waste_proof(self, app, proof):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE waste_run SET proof = ? WHERE app = ?", (json.dumps(proof), app))
+
+    def waste(self, app=None):
+        """Findings, and what was checked for each app."""
+        with closing(sqlite3.connect(self.path)) as db:
+            found = db.execute("SELECT call, app, kind, saving, sure FROM waste "
+                               "WHERE ? IS NULL OR app = ? ORDER BY call", (app, app)).fetchall()
+            runs = db.execute("SELECT app, summary, proof FROM waste_run "
+                              "WHERE ? IS NULL OR app = ?", (app, app)).fetchall()
+        names = ("call", "app", "kind", "saving", "sure")
+        return ([{**dict(zip(names, row)), "saving": Decimal(row[3])} for row in found],
+                {row[0]: {**json.loads(row[1]), "proof": json.loads(row[2]) if row[2] else None} for row in runs})
 
     def _read(self, table, columns, app):
         with closing(sqlite3.connect(self.path)) as db:

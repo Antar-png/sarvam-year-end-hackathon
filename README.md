@@ -85,11 +85,20 @@ curl http://127.0.0.1:8799/my-app/events -d '{"event": "email sent"}'   # sent b
 5. Let Prism match each call to one of the app's tasks, to see the cost of each task:
    `.venv/bin/python -m coach tasks my-app`
 
-6. See everything in time order: `.venv/bin/python -m coach logs`.
+6. Find calls that could have cost less, and test one fix for real:
+
+```bash
+.venv/bin/python -m coach waste my-app
+.venv/bin/python -m coach waste my-app --prove   # sends up to 3 requests again with thinking off
+```
+
+7. See everything in time order: `.venv/bin/python -m coach logs`.
    Add `--full 1` to see all that was saved for API call 1.
 
 Full messages and replies are saved on your computer in `data/calls.db`. Known
 limits are in [LIMITS.md](LIMITS.md).
+
+To try it without your own app, use the demo shop: see `demo/shop_app.py`.
 
 Free tests that spend no credits: `.venv/bin/python -m unittest discover -s coach -t .`
 
@@ -98,9 +107,9 @@ See [PARTS.md](PARTS.md) for the parts of the engine and [BUILD_NOTES.md](BUILD_
 ## What it does
 
 Now: records Sarvam calls from any app you point at it, joins them with the app's
-own log, shows chat and Prism costs in rupees and finds exact repeats.
+own log, shows chat and Prism costs in rupees and finds five kinds of waste.
 
-Planned: smarter waste-finding, simple advice, a prediction of next week's cost
+Planned: simple advice, a prediction of next week's cost
 and reading bills from other AI services.
 
 ## Live link or demo video
