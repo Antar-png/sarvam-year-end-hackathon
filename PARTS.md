@@ -3,19 +3,19 @@
 The engine is split into parts. Each has its own folder, its own tests and its own
 note, so one can be changed without hurting the others.
 
-| Part | What it does | Commands |
+| Part, in workflow order | What it does | Commands |
 | --- | --- | --- |
-| [recorder](coach/recorder/README.md) | Sits between an app and Sarvam. Passes every call through and saves a copy. | `record` |
-| [collector](coach/collector/README.md) | Brings in the log an app keeps itself. | `collect` |
-| [study](coach/study/README.md) | 105B looks at an app once and writes its app card and log rules. | `study` and `card` |
-| [tasks](coach/tasks/README.md) | Prism matches each call to one task on the app's card. | `tasks` |
-| [waste](coach/waste/README.md) | Finds calls that could have cost less, and tests a fix | `waste` |
-| [advice](coach/advice/README.md) | 105B turns the waste into a few simple tips | `advice` |
-| [forecast](coach/forecast/README.md) | Estimates what the next 7 days will cost | `forecast` |
-| [timeline](coach/timeline/README.md) | Shows API calls and app activity together, in time order. | `logs` |
-| [spending](coach/spending/README.md) | Asks a recorded question, and adds up costs and exact repeats. | `ask` and `report` |
-| [page_data](coach/page_data/README.md) | Makes the one JSON file the web page reads. | `data` |
-| [shared](coach/shared/README.md) | Database, prices and talking to Sarvam. Used by every part | |
+| 1 [recorder](coach/recorder/README.md) | Sits between an app and Sarvam. Passes every call through and saves a copy. | `record` |
+| 2 [collector](coach/collector/README.md) | Brings in the log an app keeps itself. | `collect` |
+| 3 [study](coach/study/README.md) | 105B looks at an app once and writes its app card and log rules. | `study` and `card` |
+| 4 [tasks](coach/tasks/README.md) | Prism matches each call to one task on the app's card. | `tasks` |
+| 5 [waste](coach/waste/README.md) | Finds calls that could have cost less, and tests a fix | `waste` |
+| 6 [advice](coach/advice/README.md) | 105B turns the waste into a few simple tips | `advice` |
+| 7 [forecast](coach/forecast/README.md) | Estimates what the next 7 days will cost | `forecast` |
+| 8 [timeline](coach/timeline/README.md) | Shows API calls and app activity together, in time order. | `logs` |
+| 9 [spending](coach/spending/README.md) | Asks a recorded question, and adds up costs and exact repeats. | `ask` and `report` |
+| 10 [page_data](coach/page_data/README.md) | Makes the one JSON file the web page reads. | `data` |
+| 11 [shared](coach/shared/README.md) | Database, prices and talking to Sarvam. Used by every part | |
 
 ```
 recorder ─┐
@@ -33,17 +33,15 @@ collector ┘                                                                   
 
 ## Working on one part in its own chat
 
-Start a new chat on this repo and paste this, changing `study` to the part you want:
-
-> Work only on the `study` part of this project. Start from the latest `build` branch and
-> commit to a new branch called `part-study`. Read `PARTS.md` and `coach/study/README.md`
-> first. Change files only inside `coach/study/`. If you need to change anything else,
-> such as `coach/shared/`, stop and ask me. Run this part's tests while you work and all the
-> tests before you commit. Use my rules in `BUILD_NOTES.md`. Then wait for me to tell you what to change.
+Each part has its own chat, numbered like the table above, such as "1 Recorder". Each one works
+on its own branch, such as `part-recorder`, and changes only its own folder. The part's
+`README.md` has its workflow, what worked, what failed, and what the owner still has to decide.
+When a step is confirmed or changed, that file is updated in the same commit.
 
 - **One chat per part.** Two chats changing the same part will clash.
-- **Only one chat at a time should change `coach/shared/`.**
-- When a part is ready, ask the engine chat to bring `part-study` into `build`. It runs all
+- **Only the "11 Shared" chat changes `coach/shared/`.** If another part needs something there, tell that chat.
+- `PARTS.md`, `BUILD_NOTES.md`, `LIMITS.md` and `DATA.md` are updated by the engine chat, to avoid clashes.
+- When a part is ready, ask the engine chat to bring its branch, such as `part-study`, into `build`. It runs all
   the tests first.
 
 A new chat has no recorded data. For free demo data, run this in the project folder. It
