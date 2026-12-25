@@ -16,6 +16,12 @@ file whenever something is added or changed.
 | `checks/check_chat.py` | Asks `sarvam-105b` one question |
 | `checks/check_speech.py` | Says a Marathi sentence with `bulbul:v4-flash`, saves `output/marathi.wav` |
 | `checks/check_transcribe.py` | Turns that audio back into text with `saaras:v4` |
+| `coach/prices.py` | Sarvam's chat prices and the cost sum |
+| `coach/tracker.py` | Sends a chat request and records its cost |
+| `coach/ledger.py` | Saves the record in `data/calls.db` |
+| `coach/report.py` | Adds up costs and finds repeats |
+| `coach/__main__.py` | The `ask` and `report` commands |
+| `tests/test_coach.py` | Free tests with a pretend Sarvam client |
 | `PLAN.md` | The idea and build order |
 | `HACKATHON.md` | Rules, points, prices and daily checklist |
 | `README.md` | Setup steps for other people |
@@ -29,6 +35,12 @@ not uploaded to GitHub.
 - **Model names are always written in the code**, because Sarvam's defaults can change.
 - **Marathi voice:** `ishita_mr_conversational`, from the voice list in the `sarvamai` package.
 - **Chat uses `completions_v2`**, which Sarvam's docs recommend for new projects.
+
+- **A repeat** is a call with exactly the same model, messages and settings as an
+  earlier one. The first is counted as needed, the later ones as extra.
+- **Costs** come from the token counts Sarvam returns, before GST. If a price is
+  unknown, the report says so instead of guessing.
+- **Not recorded yet:** streaming calls, failed calls, and products other than chat.
 
 ## If something breaks
 
@@ -62,3 +74,4 @@ Only do this for a reason, and not just before submitting. Change the version in
 - 25 Dec 2026: all three checks passed. The Marathi sentence came back word for word.
 - 25 Dec 2026: chose the Save More Money track and wrote the plan.
 - 25 Dec 2026: moved to the cloud. All three checks passed there too.
+- 25 Dec 2026: built the cost tracker, repeat finder and report. Tested with three real calls.

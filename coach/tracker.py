@@ -1,0 +1,45 @@
+"""Sends a chat request to Sarvam and records what it cost."""
+import hashlib
+import json
+
+from .prices import cost_in_rupees
+
+
+def fingerprint(model, messages, settings):
+    """Same model + same messages + same settings = same fingerprint."""
+    text = json.dumps([model, messages, settings], sort_keys=True, ensure_ascii=False, default=str)
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def last_question(messages):
+    for message in reversed(messages):
+        if message.get("role") == "user" and isinstance(message.get("content"), str):
+            return " ".join(message["content"].split())[:80]
+    return ""
+
+
+class Tracker:
+    def __init__(self, client, ledger):
+        self.client = client
+        self.ledger = ledger
+
+    def chat(self, *, model, messages, label="general", **settings):
+        """Works like Sarvam's completions_v2. `label` says which app or task paid for it."""
+        if settings.get("stream"):
+            raise ValueError("Streaming calls can't be recorded yet. Remove stream=True.")
+        response = self.client.chat.completions_v2(model=model, messages=messages, **settings)
+
+        usage = response.usage
+        tokens_in = tokens_cached = tokens_out = cost = None
+        if usage:
+            details = usage.prompt_tokens_details
+            tokens_in, tokens_out = usage.prompt_tokens, usage.completion_tokens
+            tokens_cached = (details.cached_tokens if details else 0) or 0
+            cost = cost_in_rupees(model, tokens_in, tokens_cached, tokens_out)
+        self.ledger.add(
+            label=label, model=model, question=last_question(messages),
+            fingerprint=fingerprint(model, messages, settings),
+            input_tokens=tokens_in, cached_tokens=tokens_cached,
+            output_tokens=tokens_out, cost=cost,
+        )
+        return response

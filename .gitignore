@@ -13,3 +13,6 @@ output/
 
 # macOS clutter
 .DS_Store
+
+# Your private record of AI calls
+data/

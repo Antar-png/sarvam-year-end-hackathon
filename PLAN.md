@@ -3,7 +3,7 @@
 **Track:** Save More Money
 **Idea:** a money coach for AI bills. It shows where the money goes, finds waste,
 suggests fixes and predicts next week's cost in rupees.
-**Status:** draft, 25 Dec 2026. No features built yet.
+**Status:** cost tracker and repeat finder built on 25 Dec 2026.
 
 ## How it works
 

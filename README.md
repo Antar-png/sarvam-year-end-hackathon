@@ -1,6 +1,6 @@
 # Sarvam Year-End Hackathon project
 
-Status: setup finished, no features built yet. See [PLAN.md](PLAN.md).
+A money coach for AI bills. Status: the cost tracker works; more is planned in [PLAN.md](PLAN.md).
 
 ## Setup
 
@@ -27,12 +27,34 @@ amount of credit.
 .venv/bin/python checks/check_transcribe.py
 ```
 
+## Use it
+
+Ask Sarvam 105B something. The answer and its cost are recorded:
+
+```bash
+.venv/bin/python -m coach ask "Give me one tip to save on groceries" --label shopping
+```
+
+See the spending so far:
+
+```bash
+.venv/bin/python -m coach report
+```
+
+`--label` says which app or task the call was for. The record, including the
+start of each question, stays on your computer in `data/calls.db`.
+
+Free tests that spend no credits: `.venv/bin/python -m unittest discover tests`
+
 See [BUILD_NOTES.md](BUILD_NOTES.md) for how it is built and how to fix problems.
 
 ## What it does
 
-Planned: a money coach for AI bills. It will show where the money goes, find
-waste and predict next week's cost in rupees.
+Now: records Sarvam chat calls, shows each one's cost in rupees and finds exact
+repeats.
+
+Planned: smarter waste-finding, simple advice, a prediction of next week's cost
+and reading bills from other AI services.
 
 ## Live link or demo video
 
