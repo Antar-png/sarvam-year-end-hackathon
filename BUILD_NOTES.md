@@ -16,6 +16,7 @@ file whenever something is added or changed.
 | `checks/check_chat.py` | Asks `sarvam-105b` one question |
 | `checks/check_speech.py` | Says a Marathi sentence with `bulbul:v4-flash`, saves `output/marathi.wav` |
 | `checks/check_transcribe.py` | Turns that audio back into text with `saaras:v4` |
+| `PLAN.md` | The idea and build order |
 | `HACKATHON.md` | Rules, points, prices and daily checklist |
 | `README.md` | Setup steps for other people |
 
@@ -48,3 +49,4 @@ Only do this for a reason, and not just before submitting. Change the version in
 
 - 25 Dec 2026: created the project, environment, notes and three product checks.
 - 25 Dec 2026: all three checks passed. The Marathi sentence came back word for word.
+- 25 Dec 2026: chose the Save More Money track and wrote the plan.

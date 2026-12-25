@@ -1,6 +1,6 @@
 # Sarvam Year-End Hackathon project
 
-Status: setup only. The idea has not been chosen yet.
+Status: setup finished, no features built yet. See [PLAN.md](PLAN.md).
 
 ## Setup
 
@@ -31,7 +31,8 @@ See [BUILD_NOTES.md](BUILD_NOTES.md) for how it is built and how to fix problems
 
 ## What it does
 
-To be written once the idea is chosen.
+Planned: a money coach for AI bills. It will show where the money goes, find
+waste and predict next week's cost in rupees.
 
 ## Live link or demo video
 
